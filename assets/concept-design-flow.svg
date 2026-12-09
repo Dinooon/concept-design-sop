@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360"><title>前期概念方案设计五层流程框架</title>
+<rect x="0" y="0" width="1600" height="1360" rx="0" fill="#F7F9FA" stroke="none"/>
+<text x="48" y="70" font-family="Microsoft YaHei, sans-serif" fill="#12364A" font-size="42" font-weight="700">前期概念方案设计｜五层流程框架</text>
+<text x="50" y="115" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="22" font-weight="400">从需求定义到概念评审，交付草图、CMF 候选与 AI 生成的方案效果图。</text>
+<rect x="108" y="151" width="1440" height="144" rx="12" fill="#E9F1F7" stroke="none"/>
+<rect x="108" y="314" width="1440" height="541" rx="12" fill="#EFF4F6" stroke="none"/>
+<rect x="108" y="881" width="1440" height="169" rx="12" fill="#F8EEE9" stroke="none"/>
+<rect x="108" y="1074" width="1440" height="144" rx="12" fill="#F1EDF6" stroke="none"/>
+<text x="148" y="177" font-family="Microsoft YaHei, sans-serif" fill="#326C99" font-size="19" font-weight="700">L1  总指挥</text>
+<text x="987" y="177" font-family="Microsoft YaHei, sans-serif" fill="#326C99" font-size="19" font-weight="700">L2  岗位与能力</text>
+<text x="148" y="342" font-family="Microsoft YaHei, sans-serif" fill="#326C99" font-size="21" font-weight="700">L3  业务节点</text>
+<text x="332" y="343" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="18" font-weight="400">从缺少的输入开始；四项研究与约束按需选用，可并行。</text>
+<text x="148" y="911" font-family="Microsoft YaHei, sans-serif" fill="#B44338" font-size="20" font-weight="700">L4  质检与对抗</text>
+<text x="148" y="1102" font-family="Microsoft YaHei, sans-serif" fill="#735A92" font-size="20" font-weight="700">L5  复盘与维护</text>
+<rect x="150" y="193" width="627" height="84" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="151" y="206" width="5" height="58" rx="2" fill="#326C99" stroke="none"/>
+<text x="168" y="231" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">任务调度</text>
+<text x="168" y="264" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">明确本轮决策，选择入口、节点与停止条件。</text>
+<rect x="990" y="193" width="494" height="84" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="991" y="206" width="5" height="58" rx="2" fill="#326C99" stroke="none"/>
+<text x="1008" y="231" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">岗位匹配</text>
+<text x="1008" y="264" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">核对研究、草图、生图与评审能力。</text>
+<polyline points="777,229 990,229" fill="none" stroke="#456A88" stroke-width="2.5" />
+<polygon points="990,229 979,224 979,234" fill="#456A88"/>
+<polyline points="990,257 777,257" fill="none" stroke="#456A88" stroke-width="2.5" />
+<polygon points="777,257 788,262 788,252" fill="#456A88"/>
+<text x="817" y="214" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="16" font-weight="400">按需匹配</text>
+<rect x="150" y="367" width="410" height="87" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="151" y="380" width="5" height="61" rx="2" fill="#326C99" stroke="none"/>
+<text x="168" y="405" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">需求澄清与产品定义</text>
+<text x="168" y="438" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">产出 Brief、设计范围与成功条件。</text>
+<polyline points="320,277 320,309 132,309 132,410 150,410" fill="none" stroke="#456A88" stroke-width="2.5" />
+<polygon points="150,410 139,405 139,415" fill="#456A88"/>
+<polyline points="708,277 708,304 1562,304 1562,761 1485,761" fill="none" stroke="#247257" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="1485,761 1496,766 1496,756" fill="#247257"/>
+<rect x="890" y="287" width="441" height="31" rx="4" fill="#F7F9FA" stroke="none"/>
+<text x="903" y="307" font-family="Microsoft YaHei, sans-serif" fill="#247257" font-size="17" font-weight="700">已有获选草图 → 直接进入 AI 生图与 CMF</text>
+<polyline points="354,454 354,480" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polyline points="303,480 1324.5,480" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polyline points="303,480 303,505" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="303,505 308,494 298,494" fill="#326C99"/>
+<polyline points="641,480 641,505" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="641,505 646,494 636,494" fill="#326C99"/>
+<polyline points="979,480 979,505" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="979,505 984,494 974,494" fill="#326C99"/>
+<polyline points="1324.5,480 1324.5,505" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="1324.5,505 1329.5,494 1319.5,494" fill="#326C99"/>
+<rect x="150" y="505" width="306" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="151" y="518" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="168" y="543" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">场景型用户研究</text>
+<text x="168" y="576" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">观察谁在何处遇到障碍。</text>
+<text x="168" y="604" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付  场景六格 · 任务流</text>
+<rect x="488" y="505" width="306" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="489" y="518" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="506" y="543" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">设计素材收集</text>
+<text x="506" y="576" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">按设计问题选取参考。</text>
+<text x="506" y="604" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付  素材索引 · 来源与授权</text>
+<rect x="826" y="505" width="306" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="827" y="518" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="844" y="543" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">竞品分析</text>
+<text x="844" y="576" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">比较历史与同期产品。</text>
+<text x="844" y="604" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付  差异依据 · 机会假设</text>
+<rect x="1164" y="505" width="321" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="1165" y="518" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="1182" y="543" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">结构边界与可行性</text>
+<text x="1182" y="576" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">核对包络、接口与可变范围。</text>
+<text x="1182" y="604" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付  约束表 · 冲突清单</text>
+<polyline points="303,624 303,655" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polyline points="641,624 641,655" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polyline points="979,624 979,655" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polyline points="1324.5,624 1324.5,655" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polyline points="1324.5,655 303,655 303,704" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="303,704 308,693 298,693" fill="#326C99"/>
+<text x="572" y="681" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">汇合已选节点的证据，形成概念方向</text>
+<rect x="824" y="926" width="661" height="98" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="825" y="939" width="5" height="72" rx="2" fill="#B44338" stroke="none"/>
+<text x="842" y="964" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">概念评审与质检</text>
+<text x="842" y="997" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">核对造型一致性、竞品差异化、视觉竞争力与已知约束。</text>
+<polyline points="1325,823 1325,926" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="1325,926 1330,915 1320,915" fill="#326C99"/>
+<text x="975" y="888" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="18" font-weight="400">草图可预审，效果图进入概念评审</text>
+<rect x="150" y="926" width="474" height="98" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<text x="169" y="964" font-family="Microsoft YaHei, sans-serif" fill="#247257" font-size="24" font-weight="700">通过或有条件通过</text>
+<text x="169" y="1000" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="18" font-weight="400">选定方案，记录入选理由与待验证项。</text>
+<polyline points="824,973 624,973" fill="none" stroke="#247257" stroke-width="2.5" />
+<polygon points="624,973 635,978 635,968" fill="#247257"/>
+<polyline points="900,926 900,887 805,887 805,823" fill="none" stroke="#B44338" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="805,823 800,834 810,834" fill="#B44338"/>
+<text x="620" y="872" font-family="Microsoft YaHei, sans-serif" fill="#B44338" font-size="17" font-weight="700">造型问题退回草图</text>
+<rect x="150" y="1120" width="624" height="83" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="151" y="1133" width="5" height="57" rx="2" fill="#735A92" stroke="none"/>
+<text x="168" y="1158" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">设计复盘与规则维护</text>
+<text x="168" y="1191" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">记录纠正原因，提出局部规则并用反例复测。</text>
+<polyline points="340,1024 340,1120" fill="none" stroke="#735A92" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="340,1120 345,1109 335,1109" fill="#735A92"/>
+<text x="351" y="1066" font-family="Microsoft YaHei, sans-serif" fill="#735A92" font-size="16" font-weight="400">出现可复用的纠正时</text>
+<polyline points="150,1162 65,1162 65,234 150,234" fill="none" stroke="#735A92" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="150,234 139,229 139,239" fill="#735A92"/>
+<text x="808" y="1151" font-family="Microsoft YaHei, sans-serif" fill="#735A92" font-size="20" font-weight="700">维护者采纳后，更新对应 Skill；</text>
+<text x="808" y="1190" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="19" font-weight="400">交接字段或路由变化时，同步更新调度与下游。</text>
+<polyline points="150,1259 209,1259" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="209,1259 198,1254 198,1264" fill="#326C99"/>
+<text x="226" y="1265" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="19" font-weight="400">正常推进</text>
+<polyline points="438,1259 497,1259" fill="none" stroke="#247257" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="497,1259 486,1254 486,1264" fill="#247257"/>
+<text x="514" y="1265" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="19" font-weight="400">复用已有成果</text>
+<polyline points="775,1259 834,1259" fill="none" stroke="#B44338" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="834,1259 823,1254 823,1264" fill="#B44338"/>
+<text x="851" y="1265" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="19" font-weight="400">质检退回</text>
+<polyline points="1100,1259 1159,1259" fill="none" stroke="#735A92" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="1159,1259 1148,1254 1148,1264" fill="#735A92"/>
+<text x="1176" y="1265" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="19" font-weight="400">复盘反馈</text>
+<text x="150" y="1319" font-family="Microsoft YaHei, sans-serif" fill="#324C60" font-size="19" font-weight="400">交付用途　AI 效果图用于方向比较与评审，结构可行性和材料实样留待后续验证。</text>
+<polyline points="1485,973 1518,973 1518,796 1485,796" fill="none" stroke="#B44338" stroke-width="2.5" stroke-dasharray="9 6"/>
+<polygon points="1485,796 1496,801 1496,791" fill="#B44338"/>
+<text x="1150" y="859" font-family="Microsoft YaHei, sans-serif" fill="#B44338" font-size="16" font-weight="700">材质或画面问题返工</text>
+<rect x="150" y="704" width="400" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="151" y="717" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="168" y="742" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">工业设计概念</text>
+<text x="168" y="775" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">从机会与约束推导可比较的方向。</text>
+<text x="168" y="803" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付　概念方向 · 取舍 · 验证问题</text>
+<rect x="610" y="704" width="400" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="611" y="717" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="628" y="742" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">工业设计草图</text>
+<text x="628" y="775" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">同尺度比较轮廓、比例和关键分件。</text>
+<text x="628" y="803" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付　获选草图 · 需保留的造型特征</text>
+<rect x="1070" y="704" width="415" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
+<rect x="1071" y="717" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
+<text x="1088" y="742" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">AI 生图与 CMF 探索</text>
+<text x="1088" y="775" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">基于获选草图，固定视角比较材质与配色。</text>
+<text x="1088" y="803" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付　方案效果图 · CMF 对照 · 方案编号</text>
+<polyline points="550,761 610,761" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="610,761 599,756 599,766" fill="#326C99"/>
+<polyline points="1010,761 1070,761" fill="none" stroke="#326C99" stroke-width="2.5" />
+<polygon points="1070,761 1059,756 1059,766" fill="#326C99"/>
+</svg>
