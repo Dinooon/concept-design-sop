@@ -11,6 +11,8 @@ description: 基于获选草图生成概念效果图和可比较的配色、材�
 
 ## 执行
 
+按[从参考细节到设计决策](../product-concept-design/references/detail-transfer.md)记录参考中的可见部位、设计作用、本案改法与复核视角。
+
 - 按[案例迁移与造型质量复核](../product-concept-design/references/design-quality.md)。先校正一张整机母图，再由同一几何派生局部和 CMF。不能归因于 CMF 的差异单独标注。
 
 - 多风格任务引用 [实物产品概念设计](../product-concept-design/SKILL.md) 中与授权候选对应的规范。各候选独立出图，并用概念卡的保留项或已有造型图复核同视角 CMF，轮廓、分缝或功能件漂移影响判断时先修订。

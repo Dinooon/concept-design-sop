@@ -2,7 +2,7 @@
 
 这是一套面向实体产品前期概念设计的工作流。它覆盖从产品定义、研究和结构边界，到概念、草图、AI 生图与 CMF、概念评审及复盘，共五层和 12 个独立 Skill。
 
-当前版本为 **v1.2.0**。可独立调用实物产品概念设计 Skill，按同一份简报比较十种风格。
+当前版本为 **v1.3.0**。可独立调用实物产品概念设计 Skill，按同一份简报比较十种风格。
 
 ## 开始使用
 
@@ -18,6 +18,10 @@
 在本 SOP 中仍由项目方确认关键输入，审核人授权候选后才进入正式生图与 CMF。
 
 可从 [工业设计概念](skills/id-concept/SKILL.md) 调用风格规范，再通过 [AI 生图与 CMF](skills/id-image-cmf/SKILL.md) 完成同条件对照。评审前检查整机轮廓、转面、主分件与操作细节。
+
+## 参考案例与设计复核
+
+按[细节复用规范](skills/product-concept-design/references/detail-transfer.md)，将参考图的具体部位转成可验证的造型与 CMF 决策。十种风格的基站演练效果图与交互评审页见 [v1.3.0 发布说明](https://github.com/Dinooon/concept-design-sop/releases/tag/v1.3.0)。
 
 ## Skill 维护
 

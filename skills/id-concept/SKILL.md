@@ -11,6 +11,8 @@ description: 将设计问题转成可比较的实体产品概念，支持家族�
 
 ## 执行
 
+按[从参考细节到设计决策](../product-concept-design/references/detail-transfer.md)记录参考中的可见部位、设计作用、本案改法与复核视角。
+
 - 按[案例迁移与造型质量复核](../product-concept-design/references/design-quality.md)。每个方向用案例中的一个可见关系解释一个设计决定；缺乏关键动作或侧面证据时按缺口补案例。
 
 - 多风格比较时可按需读取 [实物产品概念设计](../product-concept-design/SKILL.md) 中对应的公开风格规范，固定接口后，各方向各用一处可在整机造型中辨认的形体、分件或交互特征表达风格。从参考图的具体部位提炼可迁移做法。
