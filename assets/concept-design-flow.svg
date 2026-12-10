@@ -9,13 +9,13 @@
 <text x="148" y="177" font-family="Microsoft YaHei, sans-serif" fill="#326C99" font-size="19" font-weight="700">L1  总指挥</text>
 <text x="987" y="177" font-family="Microsoft YaHei, sans-serif" fill="#326C99" font-size="19" font-weight="700">L2  岗位与能力</text>
 <text x="148" y="342" font-family="Microsoft YaHei, sans-serif" fill="#326C99" font-size="21" font-weight="700">L3  业务节点</text>
-<text x="332" y="343" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="18" font-weight="400">从缺少的输入开始；四项研究与约束按需选用，可并行。</text>
+<text x="332" y="343" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="18" font-weight="400">关键输入确认后，场景、素材、竞品与结构可并行。</text>
 <text x="148" y="911" font-family="Microsoft YaHei, sans-serif" fill="#B44338" font-size="20" font-weight="700">L4  质检与对抗</text>
 <text x="148" y="1102" font-family="Microsoft YaHei, sans-serif" fill="#735A92" font-size="20" font-weight="700">L5  复盘与维护</text>
 <rect x="150" y="193" width="627" height="84" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
 <rect x="151" y="206" width="5" height="58" rx="2" fill="#326C99" stroke="none"/>
 <text x="168" y="231" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">任务调度</text>
-<text x="168" y="264" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">明确本轮决策，选择入口、节点与停止条件。</text>
+<text x="168" y="264" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">核对关键缺项，记录输入确认和审核人。</text>
 <rect x="990" y="193" width="494" height="84" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
 <rect x="991" y="206" width="5" height="58" rx="2" fill="#326C99" stroke="none"/>
 <text x="1008" y="231" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">岗位匹配</text>
@@ -34,7 +34,7 @@
 <polyline points="708,277 708,304 1562,304 1562,761 1485,761" fill="none" stroke="#247257" stroke-width="2.5" stroke-dasharray="9 6"/>
 <polygon points="1485,761 1496,766 1496,756" fill="#247257"/>
 <rect x="890" y="287" width="441" height="31" rx="4" fill="#F7F9FA" stroke="none"/>
-<text x="903" y="307" font-family="Microsoft YaHei, sans-serif" fill="#247257" font-size="17" font-weight="700">已有获选草图 → 直接进入 AI 生图与 CMF</text>
+<text x="903" y="307" font-family="Microsoft YaHei, sans-serif" fill="#247257" font-size="17" font-weight="700">审核人授权候选 → 进入 AI 生图与 CMF</text>
 <polyline points="354,454 354,480" fill="none" stroke="#326C99" stroke-width="2.5" />
 <polyline points="303,480 1324.5,480" fill="none" stroke="#326C99" stroke-width="2.5" />
 <polyline points="303,480 303,505" fill="none" stroke="#326C99" stroke-width="2.5" />
@@ -123,11 +123,11 @@
 <rect x="611" y="717" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
 <text x="628" y="742" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">工业设计草图</text>
 <text x="628" y="775" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">同尺度比较轮廓、比例和关键分件。</text>
-<text x="628" y="803" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付　获选草图 · 需保留的造型特征</text>
+<text x="628" y="803" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付　全案概念卡或造型图 · 候选推荐</text>
 <rect x="1070" y="704" width="415" height="119" rx="12" fill="#FFFFFF" stroke="#BED0DD"/>
 <rect x="1071" y="717" width="5" height="93" rx="2" fill="#326C99" stroke="none"/>
 <text x="1088" y="742" font-family="Microsoft YaHei, sans-serif" fill="#18374A" font-size="25" font-weight="700">AI 生图与 CMF 探索</text>
-<text x="1088" y="775" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">基于获选草图，固定视角比较材质与配色。</text>
+<text x="1088" y="775" font-family="Microsoft YaHei, sans-serif" fill="#20354A" font-size="19" font-weight="400">按授权范围并排渲染，逐案比较 CMF。</text>
 <text x="1088" y="803" font-family="Microsoft YaHei, sans-serif" fill="#53697C" font-size="17" font-weight="400">交付　方案效果图 · CMF 对照 · 方案编号</text>
 <polyline points="550,761 610,761" fill="none" stroke="#326C99" stroke-width="2.5" />
 <polygon points="610,761 599,756 599,766" fill="#326C99"/>
