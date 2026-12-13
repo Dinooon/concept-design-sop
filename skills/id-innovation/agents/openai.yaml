@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品创新探索"
+  short_description: "比较不同产品架构、操作与维护路径，提出可低成本验证的设计机会"
+  default_prompt: "使用 $id-innovation 拆解任务并比较构成和使用路径。"

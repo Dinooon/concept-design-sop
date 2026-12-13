@@ -1,0 +1,84 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>取箱体验 · 双案盲评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#1c302e;font:15px/1.55 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1680px;margin:auto;padding:0 3% 80px}header,.flex,nav,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #cbd3ce}small,header b,.n{font:600 12px/1.5 monospace;letter-spacing:1px;color:#236c61}.grow{flex:1}p{margin:6px 0;color:#506461}button,textarea,select{font:inherit;border:1px solid #cdd6d1;border-radius:9px;padding:8px 13px;background:white;color:inherit}button,select,summary{cursor:pointer}button:hover{border-color:#26584f}button:disabled{opacity:.45;cursor:default}.active,.primary{background:#154d45;color:white;border-color:#154d45}.completed{background:#dceae2}h1{font-size:clamp(25px,2.6vw,42px);margin:15px 0 0;letter-spacing:-1px}h2{margin:0;font-size:22px}h3{margin:0 0 8px}nav{margin:18px 0;gap:6px}nav button{flex:1;white-space:nowrap;font-size:14px;padding:9px 4px}.tools button{font-size:14px;padding:6px 12px}.cards,.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}.panel,article,details{border-radius:16px;background:white;border:1px solid #dce1da;overflow:hidden}.selected{outline:3px solid #1f7765}article .flex,.panel,details{padding:14px 18px}.photos{display:grid;grid-template-columns:1fr 1fr;gap:2px}.photo{aspect-ratio:1;position:relative;overflow:hidden;cursor:zoom-in}.photo img{position:absolute;width:200%;height:200%;max-width:none}.caption{font-size:13px;display:flex;justify-content:space-around;padding:8px;color:#49615b;background:#f9faf8}.letter{font:bold 23px/1.2 system-ui}.choice{font-weight:bold;padding:5px 19px}.small{font-size:13px;color:#667771}.panel,details{margin:14px 0}textarea{resize:vertical;width:100%;margin-top:10px;display:block}summary{font-weight:bold}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px;border-bottom:1px solid #eee}td:last-child{min-width:88px}dialog{border:0;border-radius:14px;max-width:96vw;padding:10px}dialog::backdrop{background:#0b201ee0}dialog .photo{height:min(80vh,88vw);cursor:zoom-out}dialog .flex{margin-top:10px}.score{font:bold 26px system-ui}.pad{padding:12px 16px}.warning{color:#9c5319}.meter{width:108px;background:#dbe2dc;height:6px}.meter div{height:100%;background:#246955}#myNote{white-space:pre-wrap}#analysis{margin-top:24px}#result b{font-size:17px}
+@media(max-width:960px){nav{display:grid;grid-template-columns:repeat(5,1fr)}.cards{gap:10px}.photos{grid-template-columns:1fr}.caption{display:none}.photo:after{content:attr(data-label);position:absolute;bottom:5px;left:6px;font-size:12px;padding:1px 5px;background:#ffffffe0;border-radius:4px}.tools{gap:4px}.tools button{font-size:13px;padding:6px 8px}article .flex{padding:9px}.choice{font-size:14px;padding:5px 10px}.panel,details{padding:12px}.duo{grid-template-columns:1fr}header b{width:100%}.meter{display:none}button,select,textarea{padding:7px;font-size:14px}.small{font-size:12px}nav button{font-size:12px;padding:7px 1px}nav{gap:3px}.letter{font-size:17px}.pad{padding:9px;font-size:14px}td,th{padding:5px;font-size:13px}dialog .photo:after{display:none}}
+</style><main>
+<header><b>DESIGN REVIEW　 /　02</b><span id=save class="grow small"></span><span id=count></span><div class=meter><div id=bar></div></div><button id=export>导出记录</button></header>
+<h1 id=title></h1><p id=brief></p><nav id=nav></nav>
+<div class=flex><h2 id=heading></h2><span class=grow></span><div id=tools class=tools></div></div>
+<div id=cards class=cards></div>
+<div id=vote class=panel>
+<div class=flex><b id=question></b><button id=tie>接近</button><button id=no>都需返工</button><span class=grow></span><span class=small>点图放大，可切换动作</span></div>
+<div class=flex style="margin-top:12px"><label>主要原因　<select id=reason><option value="">选填</option><option>整体比例与轮廓</option><option>触点和收口</option><option>风格协调</option><option>操作更清楚</option><option>差异太小</option><option>两案各有优势</option><option>两案都不满意</option><option>看不清动作</option><option>前后状态不一致</option></select></label><label>动作看得懂吗　<select id=clarity><option value="">选填</option><option>两案都清楚</option><option>仅 A 清楚</option><option>仅 B 清楚</option><option>都不清楚</option></select></label></div>
+<textarea id=note rows=2 placeholder="选填 · 指出让你作出判断的部位，或你想改的地方"></textarea></div>
+<div class=flex><button id=prev>上一组</button><button id=next>下一组</button><span class=grow></span><button id=unlock class=primary></button></div>
+<div id=result></div><div id=analysis></div><p id=limits class=small></p></main>
+<dialog id=zoom><div id=large></div><div class=flex><strong id=caption class=grow></strong><button id=toggle>切换状态</button><button onclick="$('zoom').close()">关闭</button></div></dialog>
+<script>
+const {id,groups:g,axes,weights,title,brief,limits,question,states,history}=/*INPUT*/
+const $=s=>document.getElementById(s),N=g.length,letters=['A','B','接近','都需返工']
+for(let d of g){const bytes=Uint8Array.from(atob(d.board.split(',')[1]),c=>c.charCodeAt(0));d.board=URL.createObjectURL(new Blob([bytes],{type:'image/png'}))}
+let s,detail=false,mode=0
+try{s=JSON.parse(localStorage.getItem(id))}catch{}
+s??={idx:0,show:false,votes:g.map(()=>({pick:null,order:Math.random()<.5?[0,1]:[1,0],note:'',reason:'',clarity:''}))}
+const vote=i=>s.votes[i],chosen=i=>vote(i).order[vote(i).pick]??null,done=()=>s.votes.filter(v=>v.pick!==null).length
+function save(){try{localStorage.setItem(id,JSON.stringify(s));$('save').textContent='已保存在本机'}catch{$('save').textContent='请导出保存'}}
+function go(i){s.idx=i;draw();scrollTo(0,0)}
+function pick(k){if(s.show)return;vote(s.idx).pick=k;draw()}
+function photo(k,state,close=false){
+ const j=vote(s.idx).order[k],z=detail&&!close?1.54:1,t=state
+ return '<div class=photo data-label="'+states[t]+'" onclick="large('+k+','+state+')"><img alt="'+letters[k]+' '+states[t]+'" draggable=false src="'+g[s.idx].board+'" style="width:'+200*z+'%;height:'+200*z+'%;left:'+(50-(t+.5)*100*z)+'%;top:'+(-j*100*z)+'%"></div>'
+}
+function large(k,t){
+ const dlg=$('zoom')
+ $('large').innerHTML=photo(k,t,true);$('large').firstChild.onclick=()=>dlg.close()
+ $('caption').textContent=letters[k]+'　'+states[t];$('toggle').onclick=()=>large(k,1-t)
+ if(!dlg.open)dlg.showModal()
+}
+function draw(){
+ const i=s.idx,d=g[i],v=vote(i),n=done(),show=s.show
+ $('title').textContent=title+(show?' · 揭晓':' · 双案盲评')
+ $('brief').textContent=brief
+ $('count').textContent=n+' / '+N;$('bar').style.width=n/N*100+'%'
+ $('heading').textContent=String(i+1).padStart(2,'0')+'　'+d.style
+ $('nav').innerHTML=g.map((a,k)=>'<button class="'+(k===i?'active':vote(k).pick!==null?'completed':'')+'" onclick="go('+k+')">'+a.style+'</button>').join('')
+ $('tools').innerHTML=['双态对照',...states].map((l,k)=>'<button class="'+(mode===k?'active':'')+'" onclick="mode='+k+';draw()">'+l+'</button>').join('')+'<button class="'+(detail?'active':'')+'" onclick="detail=!detail;draw()">'+(detail?'返回整机':'放大顶面')+'</button>'
+ $('cards').innerHTML=v.order.map((j,k)=>{
+ const r=d.rows[j],sel=v.pick===k
+ return '<article class="'+(sel?'selected':'')+'"><div class=flex><b class=letter>'+letters[k]+'</b><span class=grow>'+(show?r.name:'')+'</span>'+(show?'<span class=score>'+d.ai.values[j].toFixed(1)+'</span>':'<button class="choice '+(sel?'active':'')+'" onclick="pick('+k+')">'+(sel?'已选':'选择')+' '+letters[k]+'</button>')+'</div><div class=photos '+(mode?'style="grid-template-columns:1fr"':'')+'>'+(mode?photo(k,mode-1):photo(k,0)+photo(k,1))+'</div><div class=caption>'+(mode?states[mode-1]:states.map(l=>'<span>'+l+'</span>').join(''))+'</div>'+(show?'<div class=pad><b>'+[r.rest?'归位可见':'归位待补',r.contact?'触点可见':'触点待补',r.lift?'提起可见':'提起待补',r.consistent?'状态可对读':'状态待核'].join(' · ')+'</b><p>'+r.note+'</p></div>':'')+'</article>'
+ }).join('')
+ $('vote').hidden=show;$('question').textContent=question
+ for(let field of ['note','reason','clarity'])$(field).value=v[field]
+ $('tie').className=v.pick===2?'active':'';$('no').className=v.pick===3?'active':''
+ $('prev').disabled=!i;$('next').disabled=i===N-1&&n===N;$('next').textContent=i===N-1&&n<N?'跳至未评':'下一组'
+ $('unlock').disabled=n!==N;$('unlock').textContent=show?'全部结果':n<N?'还差 '+(N-n)+' 组':'锁定并揭晓'
+ $('result').innerHTML=show?report(i):''
+ if(show)$('myNote').textContent=[v.reason,v.clarity,v.note].filter(Boolean).join(' / ')||'未填写理由'
+ $('analysis').innerHTML=show&&history?'<details><summary>上轮反馈与本轮规则</summary>'+history.map(t=>'<p>'+t+'</p>').join('')+'</details>':''
+ $('limits').textContent=limits;save()
+}
+function recommendation(i){
+ const a=g[i].ai
+ return a.pick===null?a.status:letters[vote(i).order.indexOf(a.pick)]
+}
+function report(i){
+ const d=g[i],v=vote(i),a=d.ai
+ const both=g.map((x,k)=>k).filter(k=>chosen(k)!==null&&g[k].ai.pick!==null)
+ return '<section class=panel><h3>你选了 '+letters[v.pick]+'　 /　AI '+(a.pick===null?'暂不选案 · ':'倾向 ')+recommendation(i)+'</h3><p id=myNote></p><hr style="border:0;border-top:1px solid #ddd"><p><b>上轮</b>　'+d.before+'</p><p><b>本轮</b>　'+d.contrast+'</p><p><b>还需验证</b>　'+d.check+'</p></section>'+
+ '<div class=duo><div class="panel scroll"><h3>视觉评分 · 差 '+a.gap+' 分</h3><table><tr><th>指标</th><th>权重</th><th>A</th><th>B</th></tr>'+axes.map((x,k)=>'<tr><td>'+x+'</td><td>'+weights[k]+'%</td>'+v.order.map(j=>'<td>'+d.rows[j].v[k]+'</td>').join('')+'</tr>').join('')+'</table><p class=small>单模型看图预评，知晓设计意图。单项 1–10 分，按权重折算到 100 分。分数只在本组内比较。</p></div>'+
+ '<div class="panel scroll" id=all><h3>全部结果</h3><p>'+(both.length?'双方明确选案 '+both.length+' 组，一致 '+both.filter(k=>chosen(k)===g[k].ai.pick).length+' 组。':'双方没有同时明确选案的组，无法计算一致率。')+'</p><table><tr><th>风格</th><th>你</th><th>AI</th></tr>'+g.map((x,k)=>'<tr><td><button onclick="go('+k+')">'+x.style+'</button></td><td>'+letters[vote(k).pick]+'</td><td>'+recommendation(k)+'</td></tr>').join('')+'</table></div></div>'+
+ '<details><summary>何时保留判断</summary><p>先看归位、触点、提起和两态对应。缺图或状态矛盾先补证，有硬约束问题先核查，差别仅在局部则重新发散。两案相差不到 3 分暂记接近。总分高的一方如果在造型、秩序或操作可读性任一项落后两档，也不做单选。阈值是本轮试验设置。</p></details>'
+}
+for(let field of ['note','reason','clarity'])$(field).oninput=e=>{vote(s.idx)[field]=e.target.value;save()}
+$('tie').onclick=()=>pick(2);$('no').onclick=()=>pick(3)
+$('prev').onclick=()=>go(s.idx-1)
+$('next').onclick=()=>go(s.idx<N-1?s.idx+1:s.votes.findIndex(v=>v.pick===null))
+$('unlock').onclick=()=>{if(s.show)return $('all').scrollIntoView();if(done()===N&&confirm('揭晓后锁定选择。确认完成盲评？')){s.show=true;mode=0;detail=false;go(0)}}
+$('export').onclick=()=>{
+ const result=g.map(({board,...d},i)=>{
+ const v=vote(i)
+ return {style:d.style,choice:letters[v.pick]||null,note:v.note,reason:v.reason,clarity:v.clarity,...(s.show?{...d,order:v.order,selected:chosen(i),retained:d.ai.pick}:{})}})
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'pair-1',id,revealed:s.show,axes,weights,result},null,2)],{type:'application/json'}));a.download=id+(s.show?'-review':'-blind')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+draw()
+</script></html>

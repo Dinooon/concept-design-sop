@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工业设计 · 盲评工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#202724;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1440px,94%);margin:auto;padding:24px 0 80px}header,.row,nav,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{border-bottom:1px solid #d0d6d1;padding-bottom:16px}header b,small,.num{font:600 12px/1.6 monospace;letter-spacing:1px;color:#286452}.grow{flex:1}button,textarea{font:inherit;color:inherit;background:white;border:1px solid #d6dbd7;padding:8px 15px;border-radius:9px;cursor:pointer}button:hover{border-color:#29604f}button:disabled{opacity:.45;cursor:default}button.on,.solid{background:#174f42;color:white;border-color:#174f42}.done{background:#ddede5}h1{font-size:clamp(26px,3vw,43px);letter-spacing:-.04em;margin:18px 0 0}p{margin:6px 0;color:#57645f}nav{margin:18px 0;gap:5px}nav button{flex:1;white-space:nowrap;font-size:14px;padding:8px 5px}h2{margin:12px 0}h3{margin:0 0 8px}.tabs{gap:4px}.tabs button{font-size:13px;padding:6px 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 18px}article,.panel,details{background:white;border:1px solid #dde1dc;border-radius:15px;overflow:hidden}article.chosen{outline:3px solid #1f715a;outline-offset:1px}.photo{aspect-ratio:1.015;position:relative;overflow:hidden;background:#ddd;cursor:zoom-in}.photo img{display:block;position:absolute;max-width:none;top:0;height:100%;user-select:none}.photo span{position:absolute;top:12px;left:12px;background:white;border-radius:7px;padding:3px 12px;font-weight:bold}.pad,.panel,details{padding:16px}.pick{width:100%;font-weight:600}textarea{display:block;width:100%;cursor:text;resize:vertical;margin-top:12px}footer{margin:16px 0}details{margin:14px 0}summary{cursor:pointer;font-weight:bold}.big{font:600 30px system-ui;color:#205847}.danger{color:#ac501b}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px;border-bottom:1px solid #eee}td i{height:5px;background:#539c85;display:inline-block;margin-left:8px;vertical-align:middle;border-radius:3px}.ref{width:140px;max-height:130px;object-fit:contain}.scroll{overflow:auto}.muted{color:#65756f;font-size:13px}dialog{border:0;border-radius:14px;padding:9px;max-width:96vw}dialog::backdrop{background:#11201ed9}dialog .photo{height:min(82vh,90vw);cursor:zoom-out}dialog button{display:block;margin:6px auto 0}.bar{background:#d2dcd6;width:115px;height:5px;border-radius:5px}.bar div{background:#21614d;height:100%}#save{font-size:12px}a{color:#20624e}#more .row{margin:10px 0}#score td{min-width:76px}.panel{margin-top:14px}.row strong{font-size:18px}
+@media(max-width:760px){main{width:94%;padding-top:12px}.grid{gap:5px}nav{display:grid;grid-template-columns:repeat(5,1fr)}nav button{font-size:12px;padding:7px 1px}.pad{padding:5px}.photo span{top:4px;left:4px;padding:0 5px;font-size:12px}article{border-radius:8px}.pick{font-size:13px;padding:7px 0}.big{font-size:21px}.shown .grid{grid-template-columns:1fr}.shown .pad{padding:14px}.panel{padding:12px}td i,.bar{display:none}header b{width:100%}.row strong{font-size:16px}.ref{width:95px}button{padding:7px 10px}body{font-size:14px}.tabs{width:100%}}
+</style>
+<main><header><b>FORM STUDY　/　设计评审</b><span class=grow id=save></span><span id=count></span><div class=bar><div id=bar></div></div><button id=out>导出记录</button></header>
+<h1 id=title></h1><p id=brief></p><nav id=nav></nav>
+<section id=stage><div class=row><strong id=heading></strong><span class=grow></span><div id=tabs class=tabs></div></div>
+<div class=grid id=cards></div><div id=vote class=panel><div class=row><b>哪一版更值得深化？</b><button id=tie>接近</button><button id=none>都需返工</button><span class=grow></span><span class=muted>点图放大 · 可随时改选</span></div><textarea id=note rows=2 placeholder="选填 · 哪个细节让你做出选择？还有哪里需要改？"></textarea></div>
+<footer class=row><button id=prev>上一组</button><button id=next>下一组</button><span class=grow></span><button id=unlock class=solid></button></footer><div id=more></div></section>
+<p id=notice class=muted></p></main><dialog id=zoom><div id=full></div><button onclick="el('zoom').close()">关闭大图</button></dialog>
+<script>
+const {data:D,pics,axes,weights,id,title,brief,limits,baseline}=/*DATA*/
+for(let k=0;k<pics.length;k++){let [meta,src]=pics[k].split(',');pics[k]=URL.createObjectURL(new Blob([Uint8Array.from(atob(src),c=>c.charCodeAt(0))],{type:meta.slice(5,-7)}))}
+const el=x=>document.getElementById(x),N=D.length,letters=['A','B','C'],labels=[...letters,'接近','都需返工']
+function order(){let a=[0,1,2];for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+let S
+try{S=JSON.parse(localStorage.getItem(id))}catch{}
+S??={votes:D.map(()=>({order:order(),pick:null,note:''})),idx:0,reveal:false}
+let mode=0
+const v=i=>S.votes[i],picked=i=>v(i).pick===null?null:v(i).order[v(i).pick]??null,done=()=>S.votes.filter(r=>r.pick!==null).length
+function save(){try{localStorage.setItem(id,JSON.stringify(S));el('save').textContent='已保存在此浏览器'}catch{el('save').textContent='本地保存不可用，请导出记录'}}
+function go(i){S.idx=i;draw();window.scrollTo(0,0)}
+function choose(k){if(S.reveal)return;v(S.idx).pick=k;draw()}
+function photo(i,j,label,m=0){
+ const {pic,width,side}=D[i].views[j],w=width*1.015*(m?1.95:1),left=.5-w*(side==null?.5:side?.75:.25)
+ return '<div class=photo onclick="large('+i+','+j+',this)"><img draggable=false alt="方案 '+label+'" style="width:'+w*100+'%;height:'+(m?195:100)+'%;left:'+left*100+'%;top:'+[0,0,-44,-95][m]+'%" src="'+pics[pic]+'"><span>'+label+'</span></div>'
+}
+function large(i,j,t){if(el('zoom').open)return el('zoom').close();el('full').innerHTML=photo(i,j,t.innerText);el('zoom').showModal()}
+function draw(){
+ const i=S.idx,d=D[i],r=v(i),show=S.reveal,n=done()
+ document.body.className=show?'shown':''
+ el('title').textContent=title+(show?' · 迭代复盘':' · 盲评')
+ el('count').textContent=n+' / '+N
+ el('bar').style.width=n/N*100+'%'
+ el('brief').textContent=brief+(show?'　｜　评分仅供讨论，设计师保留最终决定权。':'　｜　组内随机排序，完成全部选择后统一揭晓。')
+ el('nav').innerHTML=D.map((x,k)=>'<button class="'+(k===i?'on':v(k).pick!==null?'done':'')+'" onclick="go('+k+')">'+(v(k).pick!==null?'✓ ':'')+x.style+'</button>').join('')
+ el('heading').textContent=String(i+1).padStart(2,'0')+'　'+d.style+(show?' · '+d.title:'')
+ el('tabs').innerHTML=['整机','顶面','前脸','底座'].map((x,k)=>'<button class="'+(mode===k?'on':'')+'" onclick="mode='+k+';draw()">'+x+'</button>').join('')
+ el('cards').innerHTML=(show?[0,1,2]:r.order).map((j,k)=>{
+ const s=d.steps[j],row=d.rows[j],sel=picked(i)===j,l=letters[r.order.indexOf(j)]
+ return '<article class="'+(sel?'chosen':'')+'">'+photo(i,j,show?'G'+j+' · '+l:l,mode)+'<div class=pad>'+(show?
+ '<div class=row><b class=big>'+s.total.toFixed(1)+'</b><span class="'+(s.delta<0?'danger':'num')+'">'+(j?'相对 G'+row.parent+' '+(s.delta>0?'+':'')+s.delta:'起始版')+'</span></div><b>'+(sel?'你的选择 · ':'')+s.action+'</b><p>'+row.note+'</p><span class=muted>约束'+row.gate+'</span>':
+ '<button class="pick '+(sel?'on':'')+'" onclick="choose('+k+')">'+(sel?'已选 ':'选择 ')+l+'</button>')+'</div></article>'
+ }).join('')
+ el('vote').hidden=show;el('note').value=r.note;el('tie').className=r.pick===3?'on':'';el('none').className=r.pick===4?'on':''
+ el('prev').disabled=i===0;el('next').disabled=i===N-1&&(show||n===N);el('next').textContent=i===N-1&&n<N?'跳至未评':'下一组'
+ el('unlock').disabled=n<N;el('unlock').textContent=show?'查看全部结果':n<N?'还差 '+(N-n)+' 组':'锁定并揭晓'
+ el('more').innerHTML=show?report(d,i):''
+ if(show)el('memo').textContent=r.note||'未填写理由'
+ el('notice').textContent=limits+' 盲评隐藏轮次和分数，熟悉原图仍可能辨认。导出文件仅保存在本机。'
+ save()
+}
+function report(d,i){
+ const explicit=D.filter((x,k)=>picked(k)!=null),matches=D.filter((x,k)=>picked(k)===x.steps[2].best).length
+ return '<div class=panel><h3>你的选择　'+labels[v(i).pick]+'　/　规则保留 G'+d.steps[2].best+'</h3><p id=memo></p><div class=row><img class=ref src="'+d.ref+'"><div style="flex:1;min-width:200px"><small>EAGLE　/　'+d.source+'</small><p>第一轮 · '+d.rule+'</p><p>第二轮 · '+d.aim+'</p><b>下一步核对 · '+d.check+'</b></div></div></div>'+
+ '<div class="scroll panel"><h3>九维评分　<small>单项 1–10　/　总分 100</small></h3><table id=score><tr><th>指标</th><th>权重</th><th>G0</th><th>G1</th><th>G2</th></tr>'+axes.map((a,k)=>'<tr><td>'+a+'</td><td>'+weights[k]+'%</td>'+d.rows.map(r=>'<td>'+r.v[k]+'<i style="width:'+r.v[k]*6+'px"></i></td>').join('')+'</tr>').join('')+'</table></div>'+
+ '<details><summary>评价依据与局限</summary><p>单模型看图评分，知道代次。5 表示线索模糊，7 表示可读但有冲突，9 表示特征清楚且相互支持。操作只评视觉提示，CMF 只评可见材质，竞争力是视觉预判。没有独立用户测试。</p><p>总分为单项乘百分数之和除以 10。每轮与当前保留版比较，提升至少 2 分且无单项下降超过 1 档才替换。风险暂停、冲突淘汰，待核只允许概念比较。回退时加入原图重新引导，生成仍可能残留上轮特征。</p></details>'+
+ '<div class=panel id=all><h3>全部结果 · 有明确首选的 '+explicit.length+' 组中，与你一致 '+matches+' 组</h3><div class=scroll><table><tr><th>风格</th><th>G0</th><th>G1</th><th>G2</th><th>规则</th><th>你</th></tr>'+D.map((x,k)=>'<tr><td><button onclick="go('+k+')">'+x.style+'</button></td>'+x.steps.map(s=>'<td>'+s.total+'</td>').join('')+'<td>G'+x.steps[2].best+'</td><td>'+(picked(k)==null?labels[v(k).pick]:'G'+picked(k))+'</td></tr>').join('')+'</table></div></div>'+
+ '<details><summary>现款和竞品参考 · 竞品按需联网载入</summary><div class=row>'+baseline.map(([url,name])=>'<div><img loading=lazy class=ref referrerpolicy=no-referrer src="'+url+'" alt="'+name+'"><br>'+(url.startsWith('https')?'<a href="'+url+'" target=_blank rel=noopener>'+name+'</a>':name)+'</div>').join('')+'</div></details>'
+}
+el('note').oninput=e=>{v(S.idx).note=e.target.value;save()}
+el('tie').onclick=()=>choose(3);el('none').onclick=()=>choose(4)
+el('prev').onclick=()=>go(S.idx-1)
+el('next').onclick=()=>go(S.idx<N-1?S.idx+1:S.votes.findIndex(x=>x.pick===null))
+el('unlock').onclick=()=>{if(S.reveal)return el('all').scrollIntoView();if(done()===N&&confirm('揭晓会锁定本次盲评。确认已经选好？')){S.reveal=true;mode=0;go(0)}}
+el('out').onclick=()=>{
+ const result=D.map(({ref,views,...d},i)=>({style:d.style,choice:labels[v(i).pick]||null,note:v(i).note,...(S.reveal?{...d,order:v(i).order,selected:picked(i),retained:d.steps[2].best}:{})}))
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({id,revealed:S.reveal,axes,weights,result},null,2)],{type:'application/json'}));a.download=id+(S.reveal?'-review':'-blind')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+draw()
+</script></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>产品概念｜双案盲评 04</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3f0;color:#242d2e;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main,header{max-width:1520px;margin:auto;padding:0 4%}header,.row,nav,footer,.choices,.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer,.toolbar{justify-content:space-between}header{padding-top:19px;padding-bottom:18px;border-bottom:1px solid #cdd1ce}header b,.label{font:600 12px monospace;letter-spacing:2px}button,textarea{font:inherit;cursor:pointer;color:inherit;border:1px solid #d6dad7;background:white;border-radius:9px;padding:8px 14px}button:hover{border-color:#156052}.on,button.primary{background:#124d41;color:white;border-color:#124d41}button:disabled:not(.on){opacity:.49;cursor:default}p,small{color:#5f6967;margin:4px 0 10px}h1{font-size:clamp(24px,2.5vw,36px);letter-spacing:-.035em;margin:24px 0 0}h2{font-size:20px;margin:0 0 10px}h3{margin:4px 0}nav{display:grid;grid-template-columns:repeat(10,1fr);margin:16px 0}nav button{padding:8px 0}nav .done:not(.on){background:#deede7;color:#17554a}nav .done:after{content:' ✓'}section{background:white;border-radius:15px;padding:18px;margin:18px 0}.two,.three,.tray{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.three,.tray{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.pic{position:relative;overflow:hidden;aspect-ratio:1;background:#e3e5e2;border-radius:10px;cursor:zoom-in}.pic img{position:absolute;display:block;width:300%;height:200%;max-width:none}.pic label{position:absolute;bottom:9px;left:9px;background:#ffffffed;font-size:13px;border-radius:6px;padding:4px 9px;pointer-events:none}.mainpic .pic{aspect-ratio:1.14}.mainpic .pic img{height:228%;transform:translateY(-3.07%)}.title{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.title strong{font-size:18px}.title small{margin:0}#comparison{margin-top:10px}.toolbar{padding:6px 0}.choices{padding:10px 0;border-top:1px solid #e5e9e5}.choices b{min-width:80px}.choices button{min-width:72px}textarea{width:100%;margin:5px 0;cursor:text}footer{margin-top:14px}.tag{font-size:12px;color:#21624f;background:#e4f1ec;padding:4px 9px;border-radius:6px}progress{accent-color:#124d41;width:100px}.material{background:#f6f6f3;padding:9px;border-radius:11px}.material p{font-size:13px;margin-bottom:0}.chip{aspect-ratio:1.4}.chip img{height:500%}dialog{max-width:97vw;border:0;border-radius:14px;padding:0}dialog::backdrop{background:#12201ee6}dialog .pic{width:min(90vw,90vh);aspect-ratio:1;cursor:zoom-out}dialog button{position:absolute;top:8px;right:8px}.refs{border-top:1px solid #ddd;padding-top:12px;margin-top:15px}.refs img{width:100%;height:108px;object-fit:contain}.refs p{font-size:13px}.refs a{display:block;color:#176458;overflow-wrap:anywhere}.hint{font-size:13px}#finish{margin-bottom:56px}summary{cursor:pointer;font-weight:bold}.score{padding:10px 0;border-bottom:1px solid #ddd}.score b{display:inline-block;width:85px}.quiet{background:#f6f7f4;border-radius:12px;padding:14px}.route{margin-bottom:0}#save{font-size:13px}article{min-width:0}#main .three{margin-top:8px}
+@media(max-width:850px){nav{grid-template-columns:repeat(5,1fr)}section{padding:13px}.choices{gap:5px}.choices b{width:100%}.choices button{min-width:0;padding:7px 10px}.two,.three,.tray{gap:6px}.material{padding:5px}.tray{grid-template-columns:1fr}.material{display:grid;grid-template-columns:40% 1fr;gap:8px}.refs{grid-template-columns:1fr 1fr}.title small{display:none}.title strong{font-size:15px}.pic label{font-size:11px;left:3px;bottom:3px;padding:2px 5px}.toolbar button,button{font-size:13px;padding:7px 10px}progress{width:58px}.title{flex-wrap:wrap}.chip{aspect-ratio:1}.hero .two{gap:5px}header{padding-top:12px;padding-bottom:12px}.two.reading{grid-template-columns:1fr}#main .three .pic label{display:none}.mainpic .pic{aspect-ratio:1}.mainpic .pic img{height:200%;transform:none}}
+.mainpic .pic{aspect-ratio:1}.mainpic .pic img{height:200%;transform:none}.chip{aspect-ratio:1}.material .chip{max-width:210px;margin:0 auto 10px;width:100%}</style>
+<header><b>FORM STUDY　/　BLIND 01</b><div class=row><progress max=10 value=0></progress><span id=save></span><button id=download>导出草稿 ↓</button></div></header>
+<main><h1>产品概念 · 双案盲评</h1><p id=lead>同组左右两案使用相同需求。先看造型，再看取维护件的位置和材质搭配。</p>
+<nav></nav><div class=toolbar id=bar></div>
+<div id=comparison></div>
+<section><div class=toolbar><h2>整机配色与材质板</h2><small>左右两案分别展示样片 · 图中实际呈现可有差异</small></div>
+<div id=palettes></div><p class=hint>样片用于比较材料意向。请结合整机判断色彩分区、触感和光泽。实物颜色、工艺和耐污性待打样确认。</p></section>
+<section id=votes><div class=toolbar><h2>这一组，你更认可哪一边？</h2><small id=part></small></div>
+<p class=hint>造型看重心与辨识度，细节看分缝和收口，取用看能否找到维护件抓点。图像证据不足可选「看不清」。</p>
+<div id=ratings></div>
+<textarea rows=2 placeholder="建议写明左右、具体部位与理由。接近时请说明差别小还是证据不足。"></textarea>
+<footer><button id=prev>← 上一组</button><button id=next class=primary>下一组 →</button></footer></section>
+<div id=explain></div>
+<section id=finish><div class=toolbar><h2 id=endtitle>完成十组后揭晓</h2><button id=lock class=primary>锁定、揭晓并导出</button></div><p id=todo></p><div id=summary></div>
+<details><summary>测试口径与限制</summary><p>当前只做概念判断，尺寸、密封、干涉与满载握持未实测。每组两案以同一工具分别生成一张六格图，含三套配色和正、侧、顶视意向。生成随机性、镜头偏差和结构漂移可能影响判断。仅评首轮整套工作流，保留各版首轮。左、右随机且各版本各占五组左位。未完成时可导出草稿。</p></details></section></main>
+<dialog></dialog><script>
+const raw=__DATA__,Q=s=>document.querySelector(s),key=raw.key,axes=['造型','细节','取用','CMF','综合'],options=['左','右','接近','全退','看不清'],num=n=>String(n+1).padStart(2,'0')
+function url(s){return URL.createObjectURL(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:'image/png'}))}
+const pics=raw.pics.map(url),mat=raw.mat.map(url);raw.pics=raw.mat=null
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let v={idx:0,sequence:shuffle([...Array(10).keys()]),side:shuffle([0,1,0,1,0,1,0,1,0,1]),votes:Array.from({length:10},()=>({note:''})),revealed:false}
+try{v=JSON.parse(localStorage.getItem(key))||v}catch{}
+let pal=0
+const index=()=>v.sequence[v.idx],current=()=>v.votes[v.idx],order=()=>[v.side[v.idx],1-v.side[v.idx]],count=x=>axes.filter(k=>options.includes(x[k])).length,done=x=>count(x)===5
+function pic(src,j,t='',chip=false){
+return '<div class="pic '+(chip?'chip':'')+'"><img src="'+src+'" style="left:'+(-100*(j%3))+'%;top:'+(-100*Math.floor(j/3))+'%">'+(t?'<label>'+t+'</label>':'')+'</div>'}
+function save(){let ok=true;try{localStorage.setItem(key,JSON.stringify(v))}catch{ok=false}
+const n=v.votes.filter(done).length;Q('progress').value=n;Q('#save').textContent=n+' / 10　'+(ok?'已保存':'请导出')
+Q('#lock').disabled=n!==10;Q('#lock').textContent=v.revealed?'导出评审 JSON ↓':'锁定、揭晓并导出';Q('#todo').textContent=n<10?'待完成　'+v.votes.map((r,i)=>done(r)?'':num(i)).join(' '):v.revealed?'评分已锁定，点击组号查看每案的灵感来源及局限。':'锁定后不能更改评分。'
+Q('#download').textContent=v.revealed?'导出结果 ↓':'导出草稿 ↓'}
+function votes(){Q('nav').innerHTML=v.votes.map((r,i)=>'<button onclick="go('+i+')" class="'+(i===v.idx?'on ':'')+(done(r)?'done':'')+'">'+num(i)+'</button>').join('')
+Q('#part').textContent=count(current())+' / 5 项'
+Q('#ratings').innerHTML=axes.map((k,i)=>'<div class="choices"><b>'+k+'</b>'+options.map((x,j)=>'<button '+(v.revealed?'disabled':'')+' onclick="choose('+i+','+j+')" class="'+(current()[k]===x?'on':'')+'">'+x+'</button>').join('')+'</div>').join('');save()}
+function choose(i,j){if(v.revealed)return;let k=axes[i],x=options[j];current()[k]=current()[k]===x?null:x;votes()}
+function go(i){v.idx=i;pal=0;draw();Q('nav').scrollIntoView()}
+function mode(j){pal=j;draw()}
+function draw(){
+let i=index(),d=raw.groups[i],shown=v.revealed
+Q('h1').innerHTML=raw.product+' · 双案盲评';Q('#bar').innerHTML='<b>第 '+num(v.idx)+' 组　/　'+(shown?d.style:'选一个配色比较')+'</b><div class="row">'+[0,1,2].map(j=>'<button class="'+(pal===j?'on':'')+'" onclick="mode('+j+')">配色 '+num(j)+'</button>').join('')+'<button onclick="Q(\'#votes\').scrollIntoView()">去评分 ↓</button></div>'
+Q('#comparison').innerHTML='<div class="two" id="main">'+order().map((b,j)=>{let src=pics[i*2+b];return '<article><div class="title"><strong>'+['左','右'][j]+'　'+(shown?['旧版','新版'][b]+' · '+d.names[b]:'方案')+'</strong><small>正面 · 侧面 · 顶面</small></div><div class="mainpic">'+pic(src,pal)+'</div><div class="three">'+[3,4,5].map((k,t)=>pic(src,k,['正面','侧面','顶面'][t])).join('')+'</div></article>'}).join('')+'</div><p class="hint">点击图片放大　·　三视图沿用配色 01，仅表达构造意向。若取用位置或视角无法判断，请选「看不清」。</p>'
+Q('#palettes').innerHTML='<p>'+d.zone+'</p><div class="two">'+order().map((b,j)=>'<article><b>'+['左','右'][j]+'案</b><div class="three">'+[0,1,2].map(k=>pic(pics[i*2+b],k,num(k))).join('')+'</div><div class="tray">'+d.boards[b].map((m,k)=>'<div class="material">'+pic(mat[2*b+Math.floor(i/5)],3*(i%5)+k,'',true)+'<div><b>'+num(k)+'　'+m[0]+'</b><p>'+m[1]+'</p></div></div>').join('')+'</div></article>').join('')+'</div>'
+Q('textarea').value=current().note;Q('textarea').readOnly=shown;Q('#prev').disabled=v.idx===0
+Q('#next').textContent=v.idx===9?'检查完成情况 ↓':'下一组 →'
+Q('#explain').innerHTML=shown?'<section><h2>'+d.style+' · 来源与取舍</h2><p>拟议路径　'+d.path+'。请核对每个部位的转化依据。</p><div class="two reading">'+order().map((b,j)=>'<article class="quiet"><h3>'+['左','右'][j]+'案　'+d.names[b]+'</h3><p>'+d.audit[b]+'</p><b>从案例到部件</b><p>'+d.transfer[b]+'</p><div class="three refs">'+d.refs[b].map((r,k)=>'<article><small>'+['造型','造型','跨界','细节','细节','材质'][k]+'</small>'+(r.img?'<img src="'+r.img+'">':'<p>仅文字来源</p>')+'<a target="_blank" rel="noreferrer" href="'+r.src+'">'+r.name+' ↗</a><p>'+r.tech+'</p></article>').join('')+'</div></article>').join('')+'</div><p class="hint">上述图为案例参考。样片来源见各案说明。主要边界仍需通过包装叠合、满载提取和接缝擦洗测试。</p></section>':''
+votes()
+if(shown){Q('#lead').textContent='已揭晓 · 点击组号查看两版的差异、参考图和待验证问题。';Q('#endtitle').textContent='本轮分项结果';Q('#summary').innerHTML=axes.map(k=>{let a={旧版:0,新版:0,接近:0,全退:0,看不清:0};result().forEach(r=>{let x=r.review[k],j=options.indexOf(x);a[j<2?(r.order[j]==='new'?'新版':'旧版'):x]++});return '<div class="score"><b>'+k+'</b>'+Object.entries(a).map(([s,n])=>s+' '+n).join('　')+'</div>'}).join('')+'<p>不同风格各一对，记录你的本轮偏好，不代表稳定胜率。点击上方组号查看证据。</p>'}}
+function result(){return v.sequence.map((x,i)=>({sample:num(i),style:raw.groups[x].style,order:v.side[i]?['new','old']:['old','new'],review:v.votes[i]}))}
+function download(){let a=document.createElement('a'),data={schema:'dock-pair-1',product:raw.product,id:key,revealed:v.revealed,result:result().map((r,i)=>v.revealed?r:{sample:r.sample,review:r.review,code:v.sequence[i]*2+v.side[i]})}
+a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=raw.id+'-'+(v.revealed?'review':'draft')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+Q('textarea').oninput=e=>{if(!v.revealed){current().note=e.target.value;save()}}
+Q('#prev').onclick=()=>go(v.idx-1)
+Q('#next').onclick=()=>{if(v.idx<9)return go(v.idx+1);let j=v.votes.findIndex(x=>!done(x));if(j>=0&&!v.revealed)return go(j);Q('#finish').scrollIntoView()}
+Q('#download').onclick=download
+Q('#lock').onclick=()=>{if(v.revealed)return download();if(v.votes.every(done)&&confirm('锁定全部选择并揭晓新旧版本？锁定后评分不可更改。')){v.revealed=true;draw();download();Q('#finish').scrollIntoView()}}
+Q('main').onclick=e=>{let el=e.target.closest('.pic');if(!el)return;Q('dialog').innerHTML=el.outerHTML+'<button>关闭 ×</button>';Q('dialog').showModal()}
+Q('dialog').onclick=()=>Q('dialog').close();draw()
+</script></html>

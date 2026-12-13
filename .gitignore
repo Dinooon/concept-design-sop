@@ -1,2 +1,11 @@
 /cases/
 /examples/
+
+/local-data/
+/visual-pack/
+/my-project/
+/review.html
+*-review.json
+*-draft.json
+.env
+.env.*

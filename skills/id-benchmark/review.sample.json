@@ -1,0 +1,1076 @@
+{
+  "id": "demo-01",
+  "product": "洗拖基站",
+  "groups": [
+    {
+      "style": "几何极简",
+      "path": "从双舱前沿指槽分别上提",
+      "zone": "顶盖与前面板分色，抓边做低反光处理。",
+      "old": {
+        "name": "极窄暗缝",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "瓷白与锡灰",
+            "细砂白壳配缎面灰盖"
+          ],
+          [
+            "午夜蓝与银",
+            "低光蓝壳配拉丝银边"
+          ],
+          [
+            "陶土与砂岩",
+            "细纹暖棕配浅砂顶盖"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "OBLX-55",
+            "tech": "薄屏立柱",
+            "src": "https://www.red-dot.org/project/oblx-55-10490"
+          },
+          {
+            "name": "TN1",
+            "tech": "横向暗缝",
+            "src": "https://www.red-dot.org/project/tn1-80813"
+          },
+          {
+            "name": "GSE215-T",
+            "tech": "通透窄框",
+            "src": "https://www.red-dot.org/project/gse215-t-80265"
+          },
+          {
+            "name": "Apple Watch",
+            "tech": "亮边包住黑色圆角屏",
+            "src": "https://www.red-dot.org/project/apple-watch-10510"
+          },
+          {
+            "name": "HP PageWide XL",
+            "tech": "多层抽屉共轴",
+            "src": "https://www.red-dot.org/project/hp-pagewide-xl-10590"
+          },
+          {
+            "name": "iPad Smart Cover",
+            "tech": "多色折面与统一窄边",
+            "src": "https://www.red-dot.org/project/ipad-smart-cover-10448"
+          }
+        ]
+      },
+      "new": {
+        "name": "退台握口",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "瓷白与锡灰",
+            "细砂白壳配缎面灰盖"
+          ],
+          [
+            "午夜蓝与银",
+            "低光蓝壳配拉丝银边"
+          ],
+          [
+            "陶土与砂岩",
+            "细纹暖棕配浅砂顶盖"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "OBLX-55",
+            "tech": "薄屏立柱",
+            "src": "https://www.red-dot.org/project/oblx-55-10490"
+          },
+          {
+            "name": "TN1",
+            "tech": "横向暗缝",
+            "src": "https://www.red-dot.org/project/tn1-80813"
+          },
+          {
+            "name": "MOKA Library",
+            "tech": "透明层托起实心上层",
+            "src": "https://www.red-dot.org/project/moka-library-55544"
+          },
+          {
+            "name": "Google Pixel Buds",
+            "tech": "深色内托与翻盖",
+            "src": "https://www.red-dot.org/project/google-pixel-buds-49626"
+          },
+          {
+            "name": "Hose Reel",
+            "tech": "提孔内藏于箱面",
+            "src": "https://www.red-dot.org/project/hose-reel-62366"
+          },
+          {
+            "name": "iPhone 11 Pro",
+            "tech": "低彩背板与深镜片",
+            "src": "https://www.red-dot.org/project/iphone-11-pro-46503"
+          }
+        ]
+      }
+    },
+    {
+      "style": "北欧现代与家居化",
+      "path": "从前面上部抓住两只水箱向前抽出",
+      "zone": "握持边与大面分开，木纹为转印候选。",
+      "old": {
+        "name": "软边织面",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "燕麦与白蜡木",
+            "暖白细砂面与浅木纹"
+          ],
+          [
+            "鼠尾草与胡桃",
+            "低光绿面与深木纹"
+          ],
+          [
+            "雾蓝与亚麻",
+            "蓝灰壳配浅色织纹感塑料"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Stool 60",
+            "tech": "弯木连续",
+            "src": "https://www.artek.fi/en/products/stool-60"
+          },
+          {
+            "name": "Chair 611",
+            "tech": "织带编面",
+            "src": "https://www.artek.fi/en/products/chair-611"
+          },
+          {
+            "name": "G 125",
+            "tech": "弯木带环抱坐面",
+            "src": "https://www.red-dot.org/project/g-125-33954"
+          },
+          {
+            "name": "MIOS",
+            "tech": "管架绕过座舱",
+            "src": "https://www.red-dot.org/project/mios-10662"
+          },
+          {
+            "name": "LEMO Chair",
+            "tech": "座板与脚踏分层",
+            "src": "https://www.red-dot.org/project/lemo-chair-21801"
+          },
+          {
+            "name": "MOVE.ME",
+            "tech": "浅木色背板与黄绿座面",
+            "src": "https://www.red-dot.org/project/moveme-10512"
+          }
+        ]
+      },
+      "new": {
+        "name": "弯檐横梁",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "燕麦与白蜡木",
+            "暖白细砂面与浅木纹"
+          ],
+          [
+            "鼠尾草与胡桃",
+            "低光绿面与深木纹"
+          ],
+          [
+            "雾蓝与亚麻",
+            "蓝灰壳配浅色织纹感塑料"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Stool 60",
+            "tech": "弯木连续",
+            "src": "https://www.artek.fi/en/products/stool-60"
+          },
+          {
+            "name": "Chair 611",
+            "tech": "织带编面",
+            "src": "https://www.artek.fi/en/products/chair-611"
+          },
+          {
+            "name": "Pergola Z!P",
+            "tech": "薄檐衔接立柱",
+            "src": "https://www.red-dot.org/project/pergola-zp-51270"
+          },
+          {
+            "name": "Axia",
+            "tech": "圆柱与横杆相切",
+            "src": "https://www.red-dot.org/project/axia-45319"
+          },
+          {
+            "name": "Stokke® Clikk™ High Chair",
+            "tech": "斜腿接入盆形座面",
+            "src": "https://www.red-dot.org/project/stokker-clikktm-high-chair-45417"
+          },
+          {
+            "name": "BAUM",
+            "tech": "暖木色与浅透容器",
+            "src": "https://www.red-dot.org/project/baum-55686"
+          }
+        ]
+      }
+    },
+    {
+      "style": "有机造型与仿生",
+      "path": "从中央凹谷握住左右水箱内缘上提",
+      "zone": "舱盖区分左右，曲面靠柔和反射显形。",
+      "old": {
+        "name": "弧罩双瓣",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "浅瓷绿与象牙",
+            "半哑曲壳配浅色盖"
+          ],
+          [
+            "贝粉与沙米",
+            "微珠光壳配细纹内缘"
+          ],
+          [
+            "深青与浅苔",
+            "低光外壳配浅绿盖"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "BGL35Move-Serie",
+            "tech": "拱壳包轮",
+            "src": "https://www.red-dot.org/project/bgl35move-serie-29896"
+          },
+          {
+            "name": "Moxi Now",
+            "tech": "双瓣交叠",
+            "src": "https://www.red-dot.org/project/moxi-now-12367-12364"
+          },
+          {
+            "name": "TWIZY",
+            "tech": "拱罩围合与侧向进出",
+            "src": "https://www.red-dot.org/project/twizy-29905"
+          },
+          {
+            "name": "Trinetic",
+            "tech": "座背间断开",
+            "src": "https://www.red-dot.org/project/trinetic-12337-12334"
+          },
+          {
+            "name": "ARGO",
+            "tech": "凹环内嵌可偏转灯头",
+            "src": "https://www.red-dot.org/project/argo-10488"
+          },
+          {
+            "name": "SJ X2000",
+            "tech": "暖棕侧翼与灰色软面",
+            "src": "https://www.red-dot.org/project/sj-x2000-46007"
+          }
+        ]
+      },
+      "new": {
+        "name": "鞍形内谷",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "浅瓷绿与象牙",
+            "半哑曲壳配浅色盖"
+          ],
+          [
+            "贝粉与沙米",
+            "微珠光壳配细纹内缘"
+          ],
+          [
+            "深青与浅苔",
+            "低光外壳配浅绿盖"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "BGL35Move-Serie",
+            "tech": "拱壳包轮",
+            "src": "https://www.red-dot.org/project/bgl35move-serie-29896"
+          },
+          {
+            "name": "Moxi Now",
+            "tech": "双瓣交叠",
+            "src": "https://www.red-dot.org/project/moxi-now-12367-12364"
+          },
+          {
+            "name": "Illan",
+            "tech": "薄层渐开的灯罩",
+            "src": "https://www.red-dot.org/project/illan-49760"
+          },
+          {
+            "name": "Google Pixel Buds",
+            "tech": "深色内托与翻盖",
+            "src": "https://www.red-dot.org/project/google-pixel-buds-49626"
+          },
+          {
+            "name": "Stokke® Clikk™ High Chair",
+            "tech": "斜腿接入盆形座面",
+            "src": "https://www.red-dot.org/project/stokker-clikktm-high-chair-45417"
+          },
+          {
+            "name": "Teno",
+            "tech": "石色表面与暖光窄隙",
+            "src": "https://www.red-dot.org/project/teno-55696"
+          }
+        ]
+      }
+    },
+    {
+      "style": "专业工具与功能防护",
+      "path": "从机顶两只平折桥柄分别提起水箱",
+      "zone": "防护面保持哑光，仅操作点使用高彩色。",
+      "old": {
+        "name": "防护包角",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "石墨与橙",
+            "粗砂硬壳配橙色弹性体"
+          ],
+          [
+            "白与钴蓝",
+            "白色细纹外壳配蓝色握片"
+          ],
+          [
+            "橄榄与琥珀",
+            "低光军绿配暖色触点"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Fiskars Comfort Nozzles and Wands",
+            "tech": "连桥双端",
+            "src": "https://www.red-dot.org/project/fiskars-comfort-nozzles-and-wands-45345"
+          },
+          {
+            "name": "CALNEO Xair",
+            "tech": "厚框包围",
+            "src": "https://www.red-dot.org/project/calneo-xair-37050"
+          },
+          {
+            "name": "Roofit.Solar NuClick",
+            "tech": "竖向拼板与连续屋面",
+            "src": "https://www.red-dot.org/project/roofitsolar-nuclickr-69020"
+          },
+          {
+            "name": "jetPILOT",
+            "tech": "蓝色握区与红色中控",
+            "src": "https://www.red-dot.org/project/jetpilot-10582"
+          },
+          {
+            "name": "F8",
+            "tech": "环形凹槽围绕夹具",
+            "src": "https://www.red-dot.org/project/f8-63986"
+          },
+          {
+            "name": "BT Reflex E-series",
+            "tech": "橙色护框与深灰底盘",
+            "src": "https://www.red-dot.org/project/bt-reflex-e-series-21867"
+          }
+        ]
+      },
+      "new": {
+        "name": "内嵌桥柄",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "石墨与橙",
+            "粗砂硬壳配橙色弹性体"
+          ],
+          [
+            "白与钴蓝",
+            "白色细纹外壳配蓝色握片"
+          ],
+          [
+            "橄榄与琥珀",
+            "低光军绿配暖色触点"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Fiskars Comfort Nozzles and Wands",
+            "tech": "连桥双端",
+            "src": "https://www.red-dot.org/project/fiskars-comfort-nozzles-and-wands-45345"
+          },
+          {
+            "name": "CALNEO Xair",
+            "tech": "厚框包围",
+            "src": "https://www.red-dot.org/project/calneo-xair-37050"
+          },
+          {
+            "name": "FR7",
+            "tech": "两侧支臂托住转动模块",
+            "src": "https://www.red-dot.org/project/fr7-64708"
+          },
+          {
+            "name": "Hose Reel",
+            "tech": "提孔内藏于箱面",
+            "src": "https://www.red-dot.org/project/hose-reel-62366"
+          },
+          {
+            "name": "Pro Display XDR",
+            "tech": "网孔在支架周边截停",
+            "src": "https://www.red-dot.org/project/pro-display-xdr-46485"
+          },
+          {
+            "name": "ELPCS01",
+            "tech": "暖色侧板夹深色核心",
+            "src": "https://www.red-dot.org/project/elpcs01-81713"
+          }
+        ]
+      }
+    },
+    {
+      "style": "运动流线",
+      "path": "从倾斜顶面的两道抓边分别上提",
+      "zone": "侧面用光泽表现速度感，湿区保持易擦。",
+      "old": {
+        "name": "后掠肩线",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "钛灰与深青",
+            "细金属感配深青透件"
+          ],
+          [
+            "酒红与炭黑",
+            "红色缎面配暗窗"
+          ],
+          [
+            "冰蓝与藏青",
+            "细闪蓝面配深蓝边"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "MOMODESIGN AERO",
+            "tech": "前低后高",
+            "src": "https://www.red-dot.org/project/momodesign-aero-37015"
+          },
+          {
+            "name": "Maserati MC20",
+            "tech": "楔形侧切",
+            "src": "https://www.red-dot.org/project/maserati-mc20-53274"
+          },
+          {
+            "name": "Polestar 2",
+            "tech": "白色尾肩斜切",
+            "src": "https://www.red-dot.org/project/polestar-2-53442"
+          },
+          {
+            "name": "Magnos",
+            "tech": "圆头衔接折柄",
+            "src": "https://www.red-dot.org/project/magnos-69908"
+          },
+          {
+            "name": "SureColor SC-T5400, SC-T3400, SC-T3400N",
+            "tech": "横梁与出纸口叠层",
+            "src": "https://www.red-dot.org/project/surecolor-sc-t5400-sc-t3400-sc-t3400n-37073"
+          },
+          {
+            "name": "One-o-One",
+            "tech": "浅彩孔纹筒与金属感端环",
+            "src": "https://www.red-dot.org/project/one-o-one-10542"
+          }
+        ]
+      },
+      "new": {
+        "name": "回折动线",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "钛灰与深青",
+            "细金属感配深青透件"
+          ],
+          [
+            "酒红与炭黑",
+            "红色缎面配暗窗"
+          ],
+          [
+            "冰蓝与藏青",
+            "细闪蓝面配深蓝边"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "MOMODESIGN AERO",
+            "tech": "前低后高",
+            "src": "https://www.red-dot.org/project/momodesign-aero-37015"
+          },
+          {
+            "name": "Maserati MC20",
+            "tech": "楔形侧切",
+            "src": "https://www.red-dot.org/project/maserati-mc20-53274"
+          },
+          {
+            "name": "Tangram-Trace",
+            "tech": "折线围合开放轮廓",
+            "src": "https://www.red-dot.org/project/tangram-trace-61548"
+          },
+          {
+            "name": "Ring Wired Video Doorbell Series",
+            "tech": "圆环与镜头竖轴对齐",
+            "src": "https://www.red-dot.org/project/ring-wired-video-doorbell-series-55632"
+          },
+          {
+            "name": "Hermey",
+            "tech": "上下筒错色套接",
+            "src": "https://www.red-dot.org/project/hermey-71550"
+          },
+          {
+            "name": "iPhone 11 Pro",
+            "tech": "低彩背板与深镜片",
+            "src": "https://www.red-dot.org/project/iphone-11-pro-46503"
+          }
+        ]
+      }
+    },
+    {
+      "style": "复古与模拟操作",
+      "path": "通过两只嵌入式前拉手分别向前抽出",
+      "zone": "金属色集中在锁定或抓取处，旋钮用途待定。",
+      "old": {
+        "name": "收音机式围边",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "枣红与香槟",
+            "釉感涂装配滚花金属色"
+          ],
+          [
+            "奶油与胡桃",
+            "暖白壳配木纹转印"
+          ],
+          [
+            "墨绿与银",
+            "低光绿面配拉丝银"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Stanmore III Bluetooth speaker is perfect for any room  Marshall.com",
+            "tech": "箱体包边",
+            "src": "https://www.marshall.com/us/en/product/stanmore-iii"
+          },
+          {
+            "name": "nuPower A",
+            "tech": "中心大圆",
+            "src": "https://www.red-dot.org/project/nupower-a-1-12392"
+          },
+          {
+            "name": "Xinhua Bookstore",
+            "tech": "顶部网格对齐陈列",
+            "src": "https://www.red-dot.org/project/xinhua-bookstore-12312"
+          },
+          {
+            "name": "Apple Watch",
+            "tech": "亮边包住黑色圆角屏",
+            "src": "https://www.red-dot.org/project/apple-watch-10510"
+          },
+          {
+            "name": "Magnos",
+            "tech": "圆头衔接折柄",
+            "src": "https://www.red-dot.org/project/magnos-69908"
+          },
+          {
+            "name": "CAN-WATCH",
+            "tech": "银白表盘与多色腕带",
+            "src": "https://www.red-dot.org/project/can-watch-31866"
+          }
+        ]
+      },
+      "new": {
+        "name": "中央表盘与双翼",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "枣红与香槟",
+            "釉感涂装配滚花金属色"
+          ],
+          [
+            "奶油与胡桃",
+            "暖白壳配木纹转印"
+          ],
+          [
+            "墨绿与银",
+            "低光绿面配拉丝银"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Stanmore III Bluetooth speaker is perfect for any room  Marshall.com",
+            "tech": "箱体包边",
+            "src": "https://www.marshall.com/us/en/product/stanmore-iii"
+          },
+          {
+            "name": "nuPower A",
+            "tech": "中心大圆",
+            "src": "https://www.red-dot.org/project/nupower-a-1-12392"
+          },
+          {
+            "name": "MAX 600",
+            "tech": "竖向主体跨低位侧舱",
+            "src": "https://www.red-dot.org/project/max-600-49510"
+          },
+          {
+            "name": "Axia",
+            "tech": "圆柱与横杆相切",
+            "src": "https://www.red-dot.org/project/axia-45319"
+          },
+          {
+            "name": "Ring Wired Video Doorbell Series",
+            "tech": "圆环与镜头竖轴对齐",
+            "src": "https://www.red-dot.org/project/ring-wired-video-doorbell-series-55632"
+          },
+          {
+            "name": "RB 14 PANAMA take five",
+            "tech": "亮银窄环与暗带",
+            "src": "https://www.red-dot.org/project/rb-14-panama-take-five-34528"
+          }
+        ]
+      }
+    },
+    {
+      "style": "现代主义与功能主义",
+      "path": "双抽屉从正面分别水平拉出",
+      "zone": "用中性主体衬托操作区，检查无彩条件下能否辨识。",
+      "old": {
+        "name": "模数组合",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "粉白与炭灰",
+            "浅色注塑面配暗灰凹口"
+          ],
+          [
+            "海军蓝与柠黄",
+            "细砂蓝配黄操作面"
+          ],
+          [
+            "浅灰与朱橙",
+            "低光灰面配橙色分件"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Motorola razr",
+            "tech": "横向分段",
+            "src": "https://www.red-dot.org/project/motorola-razr-46272"
+          },
+          {
+            "name": "Nestbox + accessories",
+            "tech": "抽屉分格",
+            "src": "https://www.red-dot.org/project/nestbox-accessories-45998"
+          },
+          {
+            "name": "OSORO",
+            "tech": "正反叠放的碗盖",
+            "src": "https://www.red-dot.org/project/osoro-31845"
+          },
+          {
+            "name": "HP PageWide XL",
+            "tech": "多层抽屉共轴",
+            "src": "https://www.red-dot.org/project/hp-pagewide-xl-10590"
+          },
+          {
+            "name": "QuickStand Lite™",
+            "tech": "平行臂与平台错层",
+            "src": "https://www.red-dot.org/project/quickstand-litetm-10572"
+          },
+          {
+            "name": "iPad Smart Cover",
+            "tech": "多色折面与统一窄边",
+            "src": "https://www.red-dot.org/project/ipad-smart-cover-10448"
+          }
+        ]
+      },
+      "new": {
+        "name": "齐平抓边",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "粉白与炭灰",
+            "浅色注塑面配暗灰凹口"
+          ],
+          [
+            "海军蓝与柠黄",
+            "细砂蓝配黄操作面"
+          ],
+          [
+            "浅灰与朱橙",
+            "低光灰面配橙色分件"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Motorola razr",
+            "tech": "横向分段",
+            "src": "https://www.red-dot.org/project/motorola-razr-46272"
+          },
+          {
+            "name": "Nestbox + accessories",
+            "tech": "抽屉分格",
+            "src": "https://www.red-dot.org/project/nestbox-accessories-45998"
+          },
+          {
+            "name": "Modular",
+            "tech": "上层格架对齐下柜",
+            "src": "https://www.red-dot.org/project/modular-78260"
+          },
+          {
+            "name": "LocknLock Square",
+            "tech": "两侧平柄与盖钮分层",
+            "src": "https://www.red-dot.org/project/locknlock-square-62014"
+          },
+          {
+            "name": "Hose Reel",
+            "tech": "提孔内藏于箱面",
+            "src": "https://www.red-dot.org/project/hose-reel-62366"
+          },
+          {
+            "name": "Artesia",
+            "tech": "多色壳与浅色支撑",
+            "src": "https://www.red-dot.org/project/artesia-51890"
+          }
+        ]
+      }
+    },
+    {
+      "style": "高技派与结构外露",
+      "path": "沿外侧导轨分别提起顶部水仓",
+      "zone": "透明上仓对比不透明框，需评估冷凝和刮擦。",
+      "old": {
+        "name": "框架透仓",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "烟青与钛银",
+            "透青 PC 配金属感壳"
+          ],
+          [
+            "透琥珀与白",
+            "暖色透明件配奶白壳"
+          ],
+          [
+            "烟紫与钛灰",
+            "透紫件配深灰细砂"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Aledin",
+            "tech": "折杆外露",
+            "src": "https://www.red-dot.org/project/aledin-21763"
+          },
+          {
+            "name": "Phone (4a)  Smartphones",
+            "tech": "半透背壳",
+            "src": "https://nothing.tech/products/phone-3a"
+          },
+          {
+            "name": "BRABUS BIG BOY 1200",
+            "tech": "联舱错层",
+            "src": "https://www.red-dot.org/project/brabus-big-boy-1200-81479"
+          },
+          {
+            "name": "MIOS",
+            "tech": "管架绕过座舱",
+            "src": "https://www.red-dot.org/project/mios-10662"
+          },
+          {
+            "name": "ARGO",
+            "tech": "凹环内嵌可偏转灯头",
+            "src": "https://www.red-dot.org/project/argo-10488"
+          },
+          {
+            "name": "One-o-One",
+            "tech": "浅彩孔纹筒与金属感端环",
+            "src": "https://www.red-dot.org/project/one-o-one-10542"
+          }
+        ]
+      },
+      "new": {
+        "name": "导轨与薄翼",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "烟青与钛银",
+            "透青 PC 配金属感壳"
+          ],
+          [
+            "透琥珀与白",
+            "暖色透明件配奶白壳"
+          ],
+          [
+            "烟紫与钛灰",
+            "透紫件配深灰细砂"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Aledin",
+            "tech": "折杆外露",
+            "src": "https://www.red-dot.org/project/aledin-21763"
+          },
+          {
+            "name": "Phone (4a)  Smartphones",
+            "tech": "半透背壳",
+            "src": "https://nothing.tech/products/phone-3a"
+          },
+          {
+            "name": "FR7",
+            "tech": "两侧支臂托住转动模块",
+            "src": "https://www.red-dot.org/project/fr7-64708"
+          },
+          {
+            "name": "Pro Display XDR",
+            "tech": "网孔在支架周边截停",
+            "src": "https://www.red-dot.org/project/pro-display-xdr-46485"
+          },
+          {
+            "name": "Hermey",
+            "tech": "上下筒错色套接",
+            "src": "https://www.red-dot.org/project/hermey-71550"
+          },
+          {
+            "name": "Cosm",
+            "tech": "同色网面与支架",
+            "src": "https://www.red-dot.org/project/cosm-37036"
+          }
+        ]
+      }
+    },
+    {
+      "style": "后现代与孟菲斯",
+      "path": "从两处彩色凹口分别向前抽出水仓",
+      "zone": "色彩用于区分左右水仓，不依赖颜色单独编码。",
+      "old": {
+        "name": "撞色圆柄",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "奶白与蓝红",
+            "哑白壳配蓝红分件"
+          ],
+          [
+            "薄荷与莓红",
+            "低光绿壳配红色接触面"
+          ],
+          [
+            "丁香与橙紫",
+            "淡紫壳配橙紫色块"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Aperture Circles",
+            "tech": "长盒挖空",
+            "src": "https://www.red-dot.org/project/aperture-circles-36996"
+          },
+          {
+            "name": "Greentom",
+            "tech": "三角拼色",
+            "src": "https://www.red-dot.org/project/greentom-34525"
+          },
+          {
+            "name": "PALMA",
+            "tech": "放射伞骨托起薄面",
+            "src": "https://www.red-dot.org/project/palma-10636"
+          },
+          {
+            "name": "LEMO Chair",
+            "tech": "座板与脚踏分层",
+            "src": "https://www.red-dot.org/project/lemo-chair-21801"
+          },
+          {
+            "name": "jetPILOT",
+            "tech": "蓝色握区与红色中控",
+            "src": "https://www.red-dot.org/project/jetpilot-10582"
+          },
+          {
+            "name": "CAN-WATCH",
+            "tech": "银白表盘与多色腕带",
+            "src": "https://www.red-dot.org/project/can-watch-31866"
+          }
+        ]
+      },
+      "new": {
+        "name": "双拱负形",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "奶白与蓝红",
+            "哑白壳配蓝红分件"
+          ],
+          [
+            "薄荷与莓红",
+            "低光绿壳配红色接触面"
+          ],
+          [
+            "丁香与橙紫",
+            "淡紫壳配橙紫色块"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "Aperture Circles",
+            "tech": "长盒挖空",
+            "src": "https://www.red-dot.org/project/aperture-circles-36996"
+          },
+          {
+            "name": "Greentom",
+            "tech": "三角拼色",
+            "src": "https://www.red-dot.org/project/greentom-34525"
+          },
+          {
+            "name": "Arpino OXS Design Line",
+            "tech": "菱格展开的支撑架",
+            "src": "https://www.red-dot.org/project/arpino-oxs-design-line-37031"
+          },
+          {
+            "name": "LocknLock Square",
+            "tech": "两侧平柄与盖钮分层",
+            "src": "https://www.red-dot.org/project/locknlock-square-62014"
+          },
+          {
+            "name": "Ring Wired Video Doorbell Series",
+            "tech": "圆环与镜头竖轴对齐",
+            "src": "https://www.red-dot.org/project/ring-wired-video-doorbell-series-55632"
+          },
+          {
+            "name": "Artesia",
+            "tech": "多色壳与浅色支撑",
+            "src": "https://www.red-dot.org/project/artesia-51890"
+          }
+        ]
+      }
+    },
+    {
+      "style": "当代东方",
+      "path": "从双片顶盖下方的指隙分别上提",
+      "zone": "控制暖色细线宽度，避免与主缝争夺焦点。",
+      "old": {
+        "name": "留白层叠",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "骨白与古铜",
+            "陶瓷感涂层配窄金属边"
+          ],
+          [
+            "墨黑与黑铜",
+            "哑黑细纹配暗铜点缀"
+          ],
+          [
+            "雾玉与浅石",
+            "柔光玉绿配细砂面"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "iA Notebook",
+            "tech": "留白分栏",
+            "src": "https://www.red-dot.org/project/ia-notebook-80509"
+          },
+          {
+            "name": "Shrine low table",
+            "tech": "高低套叠",
+            "src": "https://www.timeandstyle.com/shrine-low-table/"
+          },
+          {
+            "name": "GSE215-T",
+            "tech": "通透窄框",
+            "src": "https://www.red-dot.org/project/gse215-t-80265"
+          },
+          {
+            "name": "SureColor SC-T5400, SC-T3400, SC-T3400N",
+            "tech": "横梁与出纸口叠层",
+            "src": "https://www.red-dot.org/project/surecolor-sc-t5400-sc-t3400-sc-t3400n-37073"
+          },
+          {
+            "name": "Trinetic",
+            "tech": "座背间断开",
+            "src": "https://www.red-dot.org/project/trinetic-12337-12334"
+          },
+          {
+            "name": "Amani",
+            "tech": "沙色墙面与暗檐影",
+            "src": "https://www.red-dot.org/project/amani-62344"
+          }
+        ]
+      },
+      "new": {
+        "name": "薄檐与深影",
+        "audit": "填写实图的可见差异与限制",
+        "transfer": "填写借鉴原理与实际改变",
+        "cmf": [
+          [
+            "骨白与古铜",
+            "陶瓷感涂层配窄金属边"
+          ],
+          [
+            "墨黑与黑铜",
+            "哑黑细纹配暗铜点缀"
+          ],
+          [
+            "雾玉与浅石",
+            "柔光玉绿配细砂面"
+          ]
+        ],
+        "refs": [
+          {
+            "name": "iA Notebook",
+            "tech": "留白分栏",
+            "src": "https://www.red-dot.org/project/ia-notebook-80509"
+          },
+          {
+            "name": "Shrine low table",
+            "tech": "高低套叠",
+            "src": "https://www.timeandstyle.com/shrine-low-table/"
+          },
+          {
+            "name": "Pergola Z!P",
+            "tech": "薄檐衔接立柱",
+            "src": "https://www.red-dot.org/project/pergola-zp-51270"
+          },
+          {
+            "name": "Hose Reel",
+            "tech": "提孔内藏于箱面",
+            "src": "https://www.red-dot.org/project/hose-reel-62366"
+          },
+          {
+            "name": "Axia",
+            "tech": "圆柱与横杆相切",
+            "src": "https://www.red-dot.org/project/axia-45319"
+          },
+          {
+            "name": "Teno",
+            "tech": "石色表面与暖光窄隙",
+            "src": "https://www.red-dot.org/project/teno-55696"
+          }
+        ]
+      }
+    }
+  ]
+}

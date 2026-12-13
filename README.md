@@ -1,32 +1,42 @@
-# 前期概念设计 SOP
+# 工业设计概念工作流 · v1.4.0
 
-这是一套面向实体产品前期概念设计的工作流。它覆盖从产品定义、研究和结构边界，到概念、草图、AI 生图与 CMF、概念评审及复盘，共五层和 12 个独立 Skill。
+供工业设计师和支持本地文件的 Agent 使用。从产品定义、参考转化、造型与操作推敲，到 CMF、匿名评审与复盘。包含 21 个 SKILL、十种风格规范、可离线读取的文本知识库和零依赖 Node.js 工具。
 
-当前版本为 **v1.3.0**。可独立调用实物产品概念设计 Skill，按同一份简报比较十种风格。
+[下载完整发行包](https://github.com/Dinooon/concept-design-sop/releases/tag/v1.4.0) · [流程入口](skills/id-dispatch/SKILL.md) · [知识库](knowledge/guide.md) · [盲评页生成说明](skills/id-benchmark/BUILD.md) · [更新记录](CHANGELOG.md)
 
-## 开始使用
+## 让 Agent 跑第一个项目
 
-1. 在浏览器打开 [index.html](index.html)，查看五层流程图并展开节点。
-2. 按当前项目填写 [项目定义](project-definition.md)，确定定位、竞品、家族语言、审美优先级、工程边界及选型门槛。
-3. 从 [任务调度](skills/id-dispatch/SKILL.md) 选择路线。关键输入先确认，再并行开展场景、竞品、意向与结构研究。全案概念卡或造型图提交审核，审核人授权的候选进入 [AI 生图与 CMF](skills/id-image-cmf/SKILL.md)。
-4. 用 [交接卡](templates/handoff.md) 记录输入版本和可改范围，用 [评审模板](templates/concept-review.md) 记录对照证据与选型决定。
+1. 下载发行包并完整解压，或克隆此仓库。在 Agent 中打开解压后的工作区，保持 `skills/`、`knowledge/` 和 `templates/` 同级。根目录的 `index.html` 可在浏览器本地查看。
+2. 把产品简报和可以使用的参考图放在自己的项目目录。可先填写[产品定义](project-definition.md)。不要把私人素材或评分提交到公共仓库。
+3. 将下面的任务交给可以读文件的 Agent。更换品类、约束和授权范围即可复用。
 
-## 多风格概念设计
+> 请从 skills/id-dispatch/SKILL.md 开始，读取 PORTABLE.md。为室内家用洗拖基站探索十种风格。保留现款包装、回充口与坡道空间，双水箱便于日常维护，控制额外成本。缺少尺寸时以现款外廓进行概念初筛，明确待核项。先列出缺失的关键输入及建议假设，等我确认。按动作、整机、跨界、细节与材料分别取证。每案列出灵感出处、借用关系、主动改变的部位和相似风险。首轮方向由我决策。获准后给出看清机顶的整机效果图、正侧顶视图、三套整机配色及材质板。双版本测试时按 skills/id-benchmark/BUILD.md 制作可离线打开的 HTML 评审页。没有生图工具时交付生成简报并标出缺图。
 
-将 [product-concept-design 目录](skills/product-concept-design) 连同 `references/` 一起加入 Agent 的技能目录。指定品类和使用场景，并提供要保留的尺寸、接口或参考图。可以指定一个风格，也可以用同一份 brief 比较多个风格。
+只想试一次时可先选一个方向。完整的十组盲评构建器需要两版各十张六格图和四张材质板。仓库不含绘图模型、付费服务、Eagle 原图或个人偏好。生图效果受模型、参考资料、随机性和人工筛选影响。相同流程不能保证复现相同图像。工程尺寸、工艺、专利与量产结论需要另行验证。
 
-在本 SOP 中仍由项目方确认关键输入，审核人授权候选后才进入正式生图与 CMF。
+## 验证离线环境
 
-可从 [工业设计概念](skills/id-concept/SKILL.md) 调用风格规范，再通过 [AI 生图与 CMF](skills/id-image-cmf/SKILL.md) 完成同条件对照。评审前检查整机轮廓、转面、主分件与操作细节。
+安装 Node.js 18 或更高版本，在仓库根目录运行。无需 npm 安装或 Eagle。
 
-## 参考案例与设计复核
+```sh
+node tests/check.cjs
+node skills/id-dispatch/route.cjs create
+node skills/id-knowledge-loader/loader.cjs B --role=cross 折叠
+node skills/id-knowledge-loader/loader.cjs B --role=detail 抓握 提手
+node skills/id-knowledge-loader/loader.cjs B --role=cmf 光泽 木纹
+```
 
-按[细节复用规范](skills/product-concept-design/references/detail-transfer.md)，将参考图的具体部位转成可验证的造型与 CMF 决策。十种风格的基站演练效果图与交互评审页见 [v1.3.0 发布说明](https://github.com/Dinooon/concept-design-sop/releases/tag/v1.3.0)。
+`route.cjs` 输出执行顺序，各阶段由 Agent 执行。未安装 Node 时可以直接读取 Markdown 和 JSON，自动构建与统计需要 Node。可选的本地 Eagle 映射和图包设置见 [PORTABLE.md](PORTABLE.md)。知识库包含 449 条案例索引、125 条方法观察和 54 条专项灵感，部分来源重叠，按 ID 合并使用。
 
-## Skill 维护
+## 如何根据盲评继续改进
 
-各节点的输入、执行、交付和验收规则在各自的 `SKILL.md` 中维护。可按需将 `skills/` 下的单个节点目录加入 Codex 的技能目录。更新规则时同步检查 HTML 中的对应说明；涉及交接字段时核对下游节点和评审模板。
+锁定并导出评审 JSON 后运行以下命令。原始草稿只保留意见，未揭晓数据不计算胜负。推荐将评审文件置于 `local-data/` 内。
 
-参阅 [版本更新说明](CHANGELOG.md)。
+```sh
+node skills/id-benchmark/feedback.cjs local-data/review.json
+node skills/id-aesthetic-memory/collect.cjs local-data/review.json
+```
 
-造型质量与复核规则见[案例迁移与造型质量复核](skills/product-concept-design/references/design-quality.md)。
+逐项选择父版。造型与细节分属不同胜者时，先固定轮廓，只调整一处局部。两案都退回时重新发散。取用和 CMF 接近时检查是否固定了被测变量，再决定复测。没有文字说明时不猜原因。详见[分支优化](skills/id-hill-climbing/SKILL.md)和[评审记录](templates/concept-review.md)。
+
+知识卡中的外部链接用于出处核查，使用原作前请确认授权。对外分享盲评 HTML 前请核对其中内嵌的图片、链接和项目资料。
