@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设计素材库 · Concept Design SOP</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ee;color:#162d2d;font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif}main{width:min(94%,1480px);margin:30px auto}h1,h2,h3,p{margin:0}small,b,a{color:#056b61}small{font-size:12px;letter-spacing:.06em;font-weight:700}h1{font-size:clamp(30px,4vw,50px)}p{color:#526462}nav{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}input,button,select{border:1px solid #cdd8d4;border-radius:9px;padding:10px 13px;background:white;font:inherit;color:inherit;min-width:0;max-width:100%}input{flex:auto;min-width:min(270px,100%)}button,select{cursor:pointer}button:hover{border-color:#006557}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:13px;margin:14px 0}#grid button{text-align:left;padding:14px;border:0;display:flex;gap:6px;flex-direction:column;overflow-wrap:anywhere}#grid img{width:100%;height:210px;object-fit:contain;margin-bottom:8px}#grid button:hover{box-shadow:0 2px 12px #163c3225}h3{font-size:16px}footer{display:flex;justify-content:center;gap:10px;align-items:center}dialog{max-width:min(94vw,1120px);border:none;border-radius:16px;color:inherit}dialog::backdrop{background:#0c2629cc}dialog img{width:100%;max-height:72vh;object-fit:contain}aside{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}article{display:grid;gap:14px;overflow-wrap:anywhere}#close{float:right}aside{clear:both}#status{font-weight:600}.badge{padding:4px 10px;font-size:13px;background:#e5f4ee;border-radius:30px}button:disabled{opacity:.4}@media(max-width:680px){aside{grid-template-columns:1fr}dialog img{max-height:42vh}input{flex:1 0 100%}select{flex:1 1 115px;padding:8px 3px;font-size:13px}nav button{padding:6px;font-size:13px}main{margin-top:16px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#grid img{height:140px}#grid button{padding:9px}h3{font-size:14px}}
+</style><main><small>CONCEPT DESIGN SOP　 /　 VISUAL LIBRARY</small><h1>设计素材库</h1><p>按风格、动作或材质找参考。点击图片查看原图、迁移思路与验证要点。</p>
+<nav><input type="search" id="q" aria-label="查询" placeholder="搜索案例名、编号、造型、动作或 CMF"><select id="styleFilter" aria-label="风格"></select><select id="roleFilter" aria-label="用途"></select><button id="reset">重置</button></nav>
+<div id="status" role="status"></div><section id="grid"></section><footer><button id="prev">上一页</button><b id="page"></b><button id="next">下一页</button></footer></main><dialog id="box"><button id="close">关闭　×</button><aside id="detail"></aside></dialog>
+<script>
+const rows=__CATALOG__,get=id=>document.getElementById(id),esc=v=>String(v||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const q=get('q'),style=get('styleFilter'),role=get('roleFilter'),box=get('box')
+for(const [control,label,values] of [[style,'全部风格与品类',rows.map(c=>c.style)],[role,'全部用途',rows.flatMap(c=>c.roles)]]){
+ control.add(new Option(label,''));for(const v of new Set(values))control.add(new Option(v,v))
+}
+let page=0,filtered=[],size=24
+function render(){
+ const words=q.value.toLowerCase().trim().split(/\s+/)
+ filtered=rows.filter(c=>(!style.value||style.value===c.style)&&(!role.value||c.roles.includes(role.value))&&words.every(w=>Object.values(c).join(' ').toLowerCase().includes(w)))
+ const count=Math.max(1,Math.ceil(filtered.length/size))
+ get('status').textContent=filtered.length+' / '+rows.length+' 张　'+(filtered.length?'':'请换个关键词')
+ get('grid').innerHTML=filtered.slice(page*size,(page+1)*size).map((c,i)=>'<button data-i="'+(page*size+i)+'"><img src="'+c.file+'" alt="'+esc(c.name)+'"><small>'+esc(c.style)+' · '+esc(c.scope)+'</small><h3>'+esc(c.name)+'</h3><p>'+esc(c.tech)+' · '+esc(c.feature)+'</p></button>').join('')
+ get('page').textContent=(page+1)+' / '+count;get('prev').disabled=!page;get('next').disabled=page+1>=count
+}
+get('grid').onclick=e=>{
+ const a=e.target.closest('button');if(!a)return
+ const c=filtered[a.dataset.i]
+ get('detail').innerHTML='<a href="'+c.file+'" target="_blank"><img src="'+c.file+'" alt="查看原图"></a><article><small>'+esc(c.style)+' / '+esc(c.roles.join(' · '))+'</small><h2>'+esc(c.name)+'</h2><p><b>观察</b>　'+esc([c.tech,c.feature,c.signal,c.appearance].filter(Boolean).join(' · '))+'</p><p><b>迁移</b>　'+esc(c.use||c.zone||c.form)+'</p><p><b>复核</b>　'+esc(c.test)+'</p>'+(c.cmf?'<p><b>风格 CMF 假设</b>　'+esc(c.cmf)+'</p>':'')+(c.source?'<a target="_blank" rel="noreferrer" href="'+esc(c.source)+'">查看原项目 ↗</a>':'<p>手动收录，暂无公开出处。</p>')+'<small>'+c.file+'</small></article>'
+ box.showModal()
+}
+get('close').onclick=()=>box.close();get('reset').onclick=()=>{q.value=style.value=role.value='';page=0;render()}
+for(const c of [q,style,role])c.oninput=()=>{page=0;render()}
+for(const [id,d] of [['prev',-1],['next',1]])get(id).onclick=()=>{page+=d;render();scrollTo(0,0)}
+render()
+</script></html>

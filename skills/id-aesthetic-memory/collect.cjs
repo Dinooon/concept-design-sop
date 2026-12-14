@@ -2,6 +2,7 @@ const {feedback}=require('../id-benchmark/feedback.cjs')
 function collect(docs){
   const seen=new Map(),out=[]
   for(const d of docs){
+    if(d.schema==='design-trace-1')throw Error('请用 id-design-trace/feedback.cjs 对照原项目')
     if(!d.id||!Array.isArray(d.result))throw Error('schema')
     const pairs=d.schema==='dock-pair-1'&&d.revealed===true?feedback(d).log:null
     for(const [i,r] of d.result.entries()){

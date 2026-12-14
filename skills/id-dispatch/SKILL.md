@@ -45,3 +45,7 @@ description: 为实体产品前期概念设计确定入口、工作节点、交�
 
 ## 路由
 运行 node route.cjs compare、create、refine 或 feedback 获取环节清单。compare 先冻结版本，按各版本自己的流程生成等量首轮，禁止中途晋级替换。create 与 refine 在生成前后都核对参考相似与局部一致。feedback 仅分析已授权数据。盲评锁定后才统计。
+
+## 过程交付
+
+发散前开启设计探索记录，返工沿用父稿 ID。create、refine 和 compare 在候选审核及终评均交付可追溯过程。compare 两侧独立记录，匿名锁定后才披露。反馈若为 design-trace-1，走探索记录的校验入口。 见[设计探索记录](../id-design-trace/SKILL.md)。

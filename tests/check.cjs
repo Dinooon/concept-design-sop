@@ -35,3 +35,4 @@ assert(feedback(test).log[0].next.some(x=>x.includes('双退')))
 test.result[0].order=['new','new']
 assert.throws(()=>feedback(test))
 console.log('Pass: paired votes and abstentions')
+require('./trace.cjs')

@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计评审 / 方案与推敲</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#182d32;font:15px/1.65 "Segoe UI","Microsoft Yahei",sans-serif;--accent:#006d62}header,main,footer{width:min(1320px,93%);margin:auto}header{padding:29px 0 8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.03em}h2{font-size:24px}h3{font-size:18px}p{color:#50636a}a{color:var(--accent)}small,.eyebrow{font:650 12px/1.5 'Segoe UI',sans-serif;color:var(--accent);letter-spacing:.08em}.bar,nav,.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.bar{justify-content:space-between;margin:12px 0}button,textarea{font:inherit;color:inherit}button{cursor:pointer;border-radius:9px;background:#fff;border:1px solid #ced8d6;padding:8px 14px;font-weight:600}button.on,button.primary{background:var(--accent);border-color:var(--accent);color:white}button:disabled{opacity:.4;cursor:default}button:hover:not(:disabled){border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}article,.panel,details{background:white;border-radius:15px;padding:17px;min-width:0;border:1px solid #dee4e0}article.picked{outline:3px solid var(--accent);outline-offset:-2px}.panel,details{margin:16px 0}nav{border-top:1px solid #d2dad7;padding-top:18px;margin-top:17px}.pic{display:block;overflow:hidden;width:100%;padding:0;border:none;cursor:zoom-in;border-radius:7px;background:white}.pic img{display:block;width:100%;max-height:62vh;object-fit:contain}.cell{aspect-ratio:1;position:relative}.cell img{position:absolute;max-height:none;max-width:none;object-fit:fill}.row{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;align-items:center;gap:7px;margin:10px 0}.row>b{font-size:18px;text-align:center}.direction{display:grid;grid-template-columns:1fr 22px 1fr;gap:3px;align-items:center;text-align:center}.pick{width:100%;margin-top:9px}.tag{background:#e4f2ea;color:#006d62;border-radius:6px;padding:3px 8px;font-size:13px}.minor{font-size:13px}.label{border-left:3px solid #19917e;padding-left:12px;margin:30px 0 14px}.notes{display:grid;gap:7px;margin-top:10px}.notes b{color:#1a4549;margin-right:8px}.ref{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;margin-top:12px;border-top:1px solid #ddd;padding-top:10px;overflow-wrap:anywhere}.ref img{max-height:85px}.note{width:100%;display:block;padding:12px;margin:10px 0;border:1px solid #ced8d6;border-radius:8px;resize:vertical}summary{cursor:pointer;font-weight:700}footer{padding:10px 0 50px}.float{position:sticky;bottom:8px;z-index:2;box-shadow:0 5px 22px #1b37341c;padding:12px 16px}dialog{width:min(96vw,1100px);border:none;border-radius:15px;padding:10px}dialog::backdrop{background:#12242cc9}dialog .pic{width:min(100%,78vh);margin:auto;cursor:zoom-out}dialog .pic:not(.cell){width:100%}dialog .pic img:not(.cell img){max-height:82vh}.trace p{font-size:14px}.warn{color:#97571f}.cap{padding:8px 0}.stack{display:grid;gap:14px}.notice{background:#e2eeea;padding:10px 15px;border-radius:8px;margin:14px 0}.wide{display:block;margin:8px auto}#error{color:#993d0d}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.float{position:static}}@media(max-width:570px){.grid{grid-template-columns:1fr}body{font-size:14px}article{padding:14px}button{padding:8px 10px}nav{gap:5px}header{padding-top:14px}h2{font-size:20px}}
+</style>
+<header id="head"></header><main id="main"></main><footer><div id="error" role="alert"></div><div id="foot"></div></footer>
+<dialog id="zoom" onclick="this.close()"></dialog>
+<script>
+const {d,key,assets}=__TRACE__
+const el=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+let index=0,session,photos=[]
+const store='trace-2-'+key
+try{session=JSON.parse(localStorage.getItem(store))}catch{}
+const shuffled=arr=>{for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+session??={rows:d.groups.map(g=>({order:shuffled(g.nodes.filter(n=>n.show).map(n=>n.id)),first:[],final:[],note:'',firstNote:''})),mode:'pending'}
+function save(){try{localStorage.setItem(store,JSON.stringify(session))}catch{el('error').textContent='本地保存不可用，关闭前请导出。'}}
+const group=()=>d.groups[index],row=()=>session.rows[index],openMode=()=>session.mode!=='pending',choice=r=>openMode()?r.final:r.first
+const num=i=>String(i+1).padStart(2,'0')
+const complete=()=>session.rows.every(r=>choice(r).length)
+function photo(x,label='点按查看大图'){
+ if(!x)return ''
+ let [w,h,k]=x.grid,cell=w*h>1
+ return '<button aria-label="'+esc(label)+'" class="pic '+(cell?'cell':'')+'" onclick="zoomIn('+(photos.push(x)-1)+')"><img alt="'+esc(label)+'" src="'+assets[x.key]+'" '+(cell?'style="width:'+w*100+'%;height:'+h*100+'%;left:-'+(k%w)*100+'%;top:-'+Math.floor(k/w)*100+'%"':'')+'></button>'
+}
+function zoomIn(i){let z=el('zoom');z.innerHTML=photo(photos[i]).replace(/onclick="[^"]*"/,'')+'<button class="wide">关闭大图</button>';z.showModal()}
+function select(id){
+ let expanded=document.querySelector('details')?.open,top=scrollY
+ let a=choice(row()),off=id==='全退'||id==='看不清'
+ if(a.includes(id))a.splice(a.indexOf(id),1)
+ else{if(off||a.includes('全退')||a.includes('看不清'))a.length=0;a.push(id)}
+ save();paint();if(expanded===false)document.querySelector('details').open=false;scrollTo(0,top)
+}
+function jump(i){index=i;paint();scrollTo(0,0)}
+function reveal(skip){
+ if(!skip&&!complete())return
+ if(!confirm(skip?'将直接查看来源和建议。未完成的首选记录不会计入盲评。':'锁定各组首选并查看全部来源与分支？可在查看后另做决定。'))return
+ session.mode=skip?'direct':'locked';jump(0)
+}
+function ref(k){
+ let s=d.sources.find(t=>t.id===k)
+ return '<div class="ref">'+(s.image?photo(s.image):'<small>文字依据</small>')+'<div><b>'+(s.url?'<a rel="noreferrer" target="_blank" href="'+esc(s.url)+'">'+esc(s.name)+' ↗</a>':esc(s.name))+'</b><p>'+esc(s.observe)+'</p><small>'+esc(s.origin)+'</small></div></div>'
+}
+function pick(n){
+ let a=choice(row()).includes(n.id)
+ return '<button class="pick '+(a?'on':'')+'" aria-pressed="'+a+'" onclick="select(\''+n.id+'\')">'+(a?'已选 · 取消':openMode()?'保留此稿':'选择此案')+'</button>'
+}
+function media(n){
+ return photo(n.image)+(n.extra?'<div class="row">'+n.extra.map(x=>photo(x)).join('')+'</div>':'')+(n.views?'<div class="row">'+n.views.map(x=>photo(x)).join('')+'</div>'+photo(n.detail)+'<h3>CMF</h3>'+n.cmf.map((c,i)=>'<p>组合 '+num(i)+'</p>'+photo(c.image)+'<div class="row">'+photo(c.board)+photo(c.close)+'</div>'+(openMode()?'<p>'+esc([c.intent,c.part,c.finish].join(' · '))+'</p>':'')).join(''):'')
+}
+function card(n,j){
+ let o=openMode(),a=choice(row()).includes(n.id),r=row(),p=n.parents.map(i=>group().nodes.find(t=>t.id===i))
+ let before=p.length&&o?'<div class="row">'+p.map(t=>photo(t.image)).join('')+'</div><p class="minor">前稿　'+p.map(t=>esc(t.id+' '+t.name)).join(' + ')+' ↓</p>':''
+ let label=o?n.id+' · '+n.name:'候选 '+num(j)
+ let ai=r.order.indexOf(n.id)
+ return '<article class="'+(a?'picked':'')+'"><div class="bar"><h3>'+esc(label)+'</h3>'+(o?'<span class="tag">'+esc(n.status)+'</span>':'<small>↗</small>')+'</div>'+before+(n.image?media(n):esc(n.missing))+
+ (o?'<div class="notes">'+(ai>=0?'<small>候选 '+num(ai)+(r.first.includes(n.id)?' · 首选':'')+'</small>':'')+'<p><b>改动</b>'+esc(n.change)+'</p><p><b>判断</b>'+esc(n.reason)+'</p><p class="warn"><b>待核</b>'+esc(n.risk)+'</p></div>'+n.refs.map(ref).join(''):'')+(n.image?pick(n):'')+'</article>'
+}
+function paint(){
+ photos=[];save()
+ let g=group(),r=row(),o=openMode(),cnt=session.rows.filter(x=>choice(x).length).length
+ el('head').innerHTML='<div class="bar"><small>DESIGN REVIEW　/　'+esc(d.id)+'</small><div class="actions"><button onclick="download(false)">导出草稿</button>'+(o?'':'<button onclick="reveal(true)">直接看推敲过程</button>')+'</div></div><h1>'+esc(d.product)+' · '+(o?'设计推敲与复核':esc(d.phase)+'初选')+'</h1><p>'+esc(d.brief)+'</p><nav>'+d.groups.map((t,i)=>'<button class="'+(index===i?'on':'')+'" onclick="jump('+i+')">'+(choice(session.rows[i]).length?'✓ ':'')+(o?esc(t.style):'组 '+num(i))+'</button>').join('')+'</nav>'
+ let html='<div class="bar"><h2>'+(o?esc(g.goal):'第 '+num(index)+' 组 · 可多选')+'</h2><small>'+cnt+' / '+d.groups.length+' 组已评</small></div>'
+ if(o){
+  html+='<div class="notice">'+(session.mode==='locked'?'首选已锁定':'直接查看 · 不计盲评')+'　'+esc(r.first.join('、')||'未选')+'　'+esc(r.firstNote)+'</div><p>'+esc(g.history)+'</p>'
+  for(let v of g.previous||[])html+='<div class="panel"><b>'+esc(v.round)+' · '+esc(v.phase)+'记录</b><p>'+esc(v.mode==='locked'?'匿名首选 '+v.first.join('、'):'直接复核')+'　→　复核 '+esc(v.final.join('、'))+'</p><p>'+esc([v.firstNote,v.note].filter(Boolean).join(' / '))+'</p></div>'
+  if(g.benchmarks?.length)html+='<details open><summary>对照依据</summary><div class="grid pair">'+g.benchmarks.map(b=>'<article>'+photo(b.image)+'<h3>'+esc(b.name)+'</h3><p>'+esc(b.difference)+'</p><p class="warn">'+esc(b.limit)+'</p></article>').join('')+'</div></details>'
+  html+='<div class="trace">'+[...new Set(g.nodes.map(n=>n.stage))].map(s=>'<h2 class="label">'+esc(s)+'</h2><div class="grid">'+g.nodes.filter(n=>n.stage===s).map(card).join('')+'</div>').join('')+'</div>'
+ }else html+='<p class="cap">点图放大。选出值得保留的方案，锁定全部组后可查看参考、前稿和取舍，再单独复核。</p><div class="grid">'+r.order.map(k=>g.nodes.find(n=>n.id===k)).map(card).join('')+'</div>'
+ html+='<div class="panel"><div class="bar"><b>'+(o?'复核选择':'首轮选择')+'　'+esc(choice(r).map(k=>o||!r.order.includes(k)?k:num(r.order.indexOf(k))).join('、')||'待选')+'</b><div class="actions">'+['全退','看不清'].map(k=>'<button class="'+(choice(r).includes(k)?'on':'')+'" onclick="select(\''+k+'\')">'+k+'</button>').join('')+'</div></div><textarea class="note" rows="2" placeholder="可选填希望保留或调整的部位、理由" oninput="row()[openMode()?\'note\':\'firstNote\']=this.value;save()">'+esc(o?r.note:r.firstNote)+'</textarea><p class="minor">'+esc(d.limits)+'</p></div>'
+ html+='<div class="panel float bar"><span>'+(o?'可改选早期分支，首选记录独立保存。':'草稿保存在当前浏览器。')+'</span><div class="actions"><button onclick="jump('+((index+1)%d.groups.length)+')">下一组 →</button><button class="primary" '+(complete()?'':'disabled')+' onclick="'+(o?'download(true)':'reveal(false)')+'">'+(o?'导出复核结果':'锁定首选并看过程')+'</button></div></div>'
+ el('main').innerHTML=html
+ el('foot').innerHTML='<small>LOCAL REVIEW　/　'+key.slice(0,8)+'</small>　评审记录只保存在本机。'
+}
+function download(final){
+ if(final&&(!openMode()||!complete()))return
+ let out={schema:'design-trace-1',id:d.id,product:d.product,key,phase:d.phase,mode:session.mode,revealed:final,result:session.rows.map((r,i)=>({sample:d.groups[i].id,...r,style:openMode()?d.groups[i].style:null}))}
+ if(!openMode())out.result=out.result.map(v=>({sample:v.sample,selected:v.first.map(k=>v.order.includes(k)?num(v.order.indexOf(k)):k),firstNote:v.firstNote}));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download=d.id+(final?'-review':'-draft')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+paint()
+</script></html>

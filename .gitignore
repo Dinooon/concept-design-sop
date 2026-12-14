@@ -3,6 +3,7 @@
 
 /local-data/
 /visual-pack/
+/.visual-install-*/
 /my-project/
 /review.html
 *-review.json

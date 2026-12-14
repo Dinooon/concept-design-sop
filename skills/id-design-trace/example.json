@@ -1,0 +1,56 @@
+{
+  "id": "trial-01",
+  "product": "桌面收纳",
+  "phase": "探索",
+  "brief": "比较拿取动作",
+  "limits": "净空待核",
+  "sources": [
+    {
+      "id": "brief",
+      "name": "取物要求",
+      "origin": "项目简报",
+      "observe": "单手从正面拿取"
+    }
+  ],
+  "groups": [
+    {
+      "id": "one",
+      "style": "几何",
+      "goal": "握点如何对应抽屉？",
+      "history": "第一轮",
+      "nodes": [
+        {
+          "id": "a",
+          "parents": [],
+          "stage": "构成",
+          "name": "长槽",
+          "image": "a.png",
+          "status": "已推敲",
+          "change": "通长握位",
+          "reason": "定位清楚",
+          "risk": "开口多",
+          "refs": [
+            "brief"
+          ]
+        },
+        {
+          "id": "b",
+          "parents": [
+            "a"
+          ],
+          "stage": "深化",
+          "name": "短槽",
+          "image": "b.png",
+          "status": "待审",
+          "change": "收短开口",
+          "reason": "减少积尘面",
+          "risk": "指宽待核",
+          "refs": [
+            "brief"
+          ],
+          "show": true
+        }
+      ]
+    }
+  ]
+}
